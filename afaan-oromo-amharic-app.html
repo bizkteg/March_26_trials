@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baradhu — Afaan Oromo</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --or:#E8A020;--ord:#B87A10;--orl:#FFF3D0;
+  --green:#3DB558;--gd:#2A8A3E;--gl:#D4EFDA;
+  --blue:#2196F3;--bd:#1565C0;
+  --red:#E53935;--rl:#FFEBEE;
+  --purple:#8E44AD;
+  --bg:#F5F0E8;--card:#fff;--text:#2C1810;--muted:#8B7355;
+  --border:#DDD5C5;--radius:16px;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.screen{display:none;width:100%;max-width:480px;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* ===== HOME ===== */
+#home{
+  background:linear-gradient(160deg,#1a0a00 0%,#3d1c00 40%,#6b3410 100%);
+  color:#fff;align-items:center;justify-content:center;padding:40px 24px;gap:22px;text-align:center;
+  position:relative;overflow:hidden;
+}
+#home::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 20%,rgba(232,160,32,.15) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 80%,rgba(61,181,88,.1) 0%,transparent 50%);
+  pointer-events:none;
+}
+.logo-wrap{position:relative}
+.logo-em{font-size:72px;animation:sway 3s ease-in-out infinite;display:block}
+@keyframes sway{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+.logo-title{font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1}
+.logo-title b{color:var(--or)}
+.logo-script{font-size:15px;color:rgba(255,255,255,.5);margin-top:6px;letter-spacing:.5px}
+.home-badge{
+  background:linear-gradient(135deg,rgba(232,160,32,.2),rgba(232,160,32,.05));
+  border:1px solid rgba(232,160,32,.4);border-radius:99px;
+  padding:8px 20px;font-size:13px;font-weight:700;color:var(--or);
+}
+.lang-pair{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700}
+.lang-box{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 18px;line-height:1.3}
+.lang-box small{display:block;font-size:10px;opacity:.5;font-weight:400;margin-bottom:2px}
+.lang-arrow{font-size:22px;opacity:.4}
+.home-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hpill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.8)}
+.hpill span{display:block;font-size:18px;margin-bottom:3px}
+.start-btn{
+  width:100%;background:var(--or);color:#fff;border:none;border-radius:14px;
+  padding:18px;font-size:18px;font-weight:900;cursor:pointer;
+  box-shadow:0 6px 0 var(--ord);transition:transform .1s,box-shadow .1s;
+  font-family:'Nunito',sans-serif;letter-spacing:.3px;
+}
+.start-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--ord)}
+
+/* ===== MAP ===== */
+#map{background:var(--bg)}
+.topbar{background:#fff;border-bottom:2px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.tstat{display:flex;align-items:center;gap:5px;font-weight:800;font-size:15px}
+.map-body{flex:1;overflow-y:auto;padding:20px 16px 100px}
+.unit-card{background:#fff;border-radius:20px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.unit-head{padding:16px 20px;display:flex;align-items:center;gap:12px}
+.unit-icon{font-size:30px}
+.unit-info{flex:1}
+.unit-title{font-size:16px;font-weight:800;margin-bottom:1px}
+.unit-sub{font-size:12px;font-weight:600;color:var(--muted)}
+.unit-badge{font-size:11px;font-weight:700;border-radius:99px;padding:3px 11px;white-space:nowrap}
+.lessons-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 16px 14px}
+.lb{border:none;border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:'Nunito',sans-serif;transition:transform .12s}
+.lb:active{transform:scale(.9)}
+.lb .li{font-size:24px}
+.lb .ln{font-size:10px;font-weight:800;text-align:center;line-height:1.2;color:inherit}
+.lb.done{background:var(--gl);color:var(--gd)}
+.lb.active{background:var(--orl);color:var(--ord);animation:gpulse 2s ease-in-out infinite}
+@keyframes gpulse{0%,100%{box-shadow:0 4px 0 var(--ord)}50%{box-shadow:0 4px 0 var(--ord),0 0 0 8px rgba(232,160,32,.2)}}
+.lb.locked{background:#EDEBE6;color:#B0A898;cursor:not-allowed}
+.uprog{height:5px;background:var(--border);margin:0 16px 14px;border-radius:99px;overflow:hidden}
+.uprog-fill{height:100%;border-radius:99px;transition:width .6s}
+
+/* ===== LESSON ===== */
+#lesson{background:#fff}
+.lh{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--border)}
+.xbtn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);padding:2px}
+.pbw{flex:1;height:14px;background:var(--border);border-radius:99px;overflow:hidden}
+.pb{height:100%;background:var(--or);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.hd{font-size:17px;letter-spacing:1px}
+.lbody{flex:1;padding:22px 20px 110px;overflow-y:auto}
+.ex-type-pill{display:inline-flex;align-items:center;gap:5px;background:#FFF3D0;color:var(--ord);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:16px}
+.ex-prompt{font-size:21px;font-weight:800;line-height:1.3;margin-bottom:8px;color:var(--text)}
+.ex-hint{font-size:13px;color:var(--muted);margin-bottom:18px;background:#FAF7F2;padding:9px 13px;border-radius:10px;border-left:3px solid var(--or);line-height:1.5}
+.big-word{
+  font-size:34px;font-weight:900;text-align:center;padding:20px 16px;
+  background:linear-gradient(135deg,#FFF8EC,#FFF3D0);
+  border-radius:var(--radius);margin-bottom:18px;
+  border:2px solid #F0E0B0;letter-spacing:.5px;line-height:1.3;color:var(--text);
+}
+
+/* MCQ */
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2.5px solid var(--border);border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .15s;background:#fff;font-family:'Nunito',sans-serif;text-align:left;width:100%;color:var(--text)}
+.opt:hover{border-color:var(--or);background:var(--orl)}
+.opt.sel{border-color:var(--or);background:var(--orl);box-shadow:0 4px 0 var(--ord)}
+.opt.ok{border-color:var(--green);background:var(--gl);box-shadow:0 4px 0 var(--gd)}
+.opt.bad{border-color:var(--red);background:var(--rl);box-shadow:none}
+.ol{width:30px;height:30px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;color:var(--text)}
+.opt.sel .ol{background:var(--or);color:#fff}
+.opt.ok .ol{background:var(--green);color:#fff}
+.opt.bad .ol{background:var(--red);color:#fff}
+
+/* MATCH */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb{border:2.5px solid var(--border);border-radius:12px;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer;background:#fff;font-family:'Nunito',sans-serif;transition:all .15s;min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;color:var(--text)}
+.mb:hover{border-color:var(--purple);background:#F5EEFF}
+.mb.sel{border-color:var(--purple);background:#F5EEFF;box-shadow:0 4px 0 #6B2F8A}
+.mb.matched{border-color:var(--green);background:var(--gl);box-shadow:0 4px 0 var(--gd);cursor:default;opacity:.85}
+.mb.bad{border-color:var(--red);background:var(--rl);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* FILL */
+.fb-sent{font-size:19px;font-weight:700;line-height:1.7;margin-bottom:20px;padding:16px;background:#FAF7F2;border-radius:12px;border:2px solid var(--border);color:var(--text)}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--or);padding:0 4px;color:var(--ord);font-weight:900}
+.wb{display:flex;flex-wrap:wrap;gap:8px}
+.wc{background:#fff;border:2.5px solid var(--border);border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s;box-shadow:0 3px 0 var(--border);font-family:'Nunito',sans-serif;color:var(--text)}
+.wc:hover{border-color:var(--or)}
+.wc.sel{background:var(--orl);border-color:var(--or);box-shadow:0 3px 0 var(--ord)}
+
+/* FEEDBACK */
+.fb-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100}
+.rp{padding:18px 20px 14px;display:none;border-radius:18px 18px 0 0}
+.rp.ok{background:var(--gl)}
+.rp.bad{background:var(--rl)}
+.rt{font-size:17px;font-weight:900;margin-bottom:3px}
+.rp.ok .rt{color:var(--gd)}
+.rp.bad .rt{color:var(--red)}
+.ra{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.rcb{width:100%;padding:16px;border-radius:12px;border:none;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif}
+.rp.ok .rcb{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--gd)}
+.rp.bad .rcb{background:var(--red);color:#fff;box-shadow:0 5px 0 #B71C1C}
+.ckbtn{width:100%;padding:17px;border:none;font-size:17px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;border-top:2px solid var(--border)}
+.ckbtn.off{background:#F0EDE8;color:#B0A898;cursor:not-allowed}
+.ckbtn.on{background:var(--or);color:#fff}
+
+/* RESULTS */
+#results{
+  background:linear-gradient(160deg,#1a0a00,#3d1c00,#6b3410);
+  color:#fff;align-items:center;justify-content:center;padding:40px 24px;gap:22px;text-align:center;
+}
+.res-em{font-size:80px;animation:sway 1s ease-in-out 3}
+.res-title{font-size:28px;font-weight:900}
+.res-sub{color:rgba(255,255,255,.55);font-size:15px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.rs{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 8px}
+.rsn{font-size:26px;font-weight:900}
+.rsl{font-size:10px;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.rs.xp .rsn{color:var(--or)}
+.rs.ac .rsn{color:#3DB558}
+.rs.tm .rsn{color:#64B5F6}
+.res-btn{width:100%;background:var(--or);border:none;border-radius:14px;padding:18px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 6px 0 var(--ord);font-family:'Nunito',sans-serif}
+
+/* CONFETTI */
+.cw{position:fixed;inset:0;pointer-events:none;z-index:999}
+.cp{position:absolute;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+.or{font-size:1.05em}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <div class="logo-wrap">
+    <span class="logo-em">🌿</span>
+  </div>
+  <div>
+    <div class="logo-title">Baradhu<b>!</b></div>
+    <div class="logo-script">ተማር አፋን ኦሮሞ · Learn Afaan Oromo</div>
+  </div>
+  <div class="home-badge">⚡ 20% jechoota → 80% afaanii · 20% words → 80% of the language</div>
+  <div class="lang-pair">
+    <div class="lang-box"><small>ትምህርት ቋንቋ</small>አፋን ኦሮሞ<br><small style="opacity:.4">Afaan Oromo</small></div>
+    <span class="lang-arrow">⇄</span>
+    <div class="lang-box"><small>መነሻ ቋንቋ</small>አማርኛ<br><small style="opacity:.4">Amharic</small></div>
+  </div>
+  <div class="home-pills">
+    <div class="hpill"><span>🔧</span>Jechoota Bu'uuraa<br><small style="font-weight:400">Function words</small></div>
+    <div class="hpill"><span>⚡</span>Jechoota Hojii<br><small style="font-weight:400">Core verbs</small></div>
+    <div class="hpill"><span>🗣️</span>Ibsa Guyyaa<br><small style="font-weight:400">Daily phrases</small></div>
+    <div class="hpill"><span>🔢</span>Lakkoofsa & Yeroo<br><small style="font-weight:400">Numbers & time</small></div>
+    <div class="hpill"><span>👨‍👩‍👧</span>Maatii & Jireenya<br><small style="font-weight:400">Family & life</small></div>
+    <div class="hpill"><span>💡</span>Walqunnamtii<br><small style="font-weight:400">Connectors</small></div>
+  </div>
+  <button class="start-btn" onclick="showMap()">🌿 Eegali — ጀምር</button>
+</div>
+
+<!-- MAP -->
+<div id="map" class="screen">
+  <div class="topbar">
+    <div class="tstat"><span style="font-size:18px">🔥</span><span style="color:#E8A020;font-weight:800" id="stk">1</span></div>
+    <div class="tstat"><span style="font-size:18px">⚡</span><span style="color:#2196F3;font-weight:800" id="xpd">0</span> XP</div>
+    <div class="tstat"><span style="font-size:18px">❤️</span><span style="color:#E53935;font-weight:800" id="htd">5</span></div>
+  </div>
+  <div class="map-body" id="mapBody"></div>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="screen">
+  <div class="lh">
+    <button class="xbtn" onclick="quitLesson()">✕</button>
+    <div class="pbw"><div class="pb" id="pb" style="width:0%"></div></div>
+    <div class="hd" id="hd">❤️❤️❤️❤️❤️</div>
+  </div>
+  <div class="lbody" id="lbody"></div>
+  <div class="fb-bar">
+    <div class="rp" id="rp"></div>
+    <button class="ckbtn off" id="ckbtn" onclick="checkAnswer()">ILAALI · CHECK</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <div class="res-em" id="rem">🏆</div>
+  <div class="res-title">Xumuramte! · ተጠናቀቀ!</div>
+  <div class="res-sub" id="rsub">Baay'ee gaarii! · በጣም ጥሩ!</div>
+  <div class="res-grid">
+    <div class="rs xp"><div class="rsn" id="rxp">+0</div><div class="rsl">XP</div></div>
+    <div class="rs ac"><div class="rsn" id="racc">0%</div><div class="rsl">Sirrii · Correct</div></div>
+    <div class="rs tm"><div class="rsn" id="rtime">0:00</div><div class="rsl">Yeroo · Time</div></div>
+  </div>
+  <button class="res-btn" onclick="showMap()">Itti fufi → ቀጥል</button>
+</div>
+
+<div class="cw" id="cw"></div>
+
+<script>
+// ============================================================
+// CURRICULUM: Afaan Oromo for Amharic speakers
+// Pareto principle: 20% high-frequency words → 80% comprehension
+// All exercises: Afaan Oromo word shown, Amharic translation choices
+// ============================================================
+const UNITS = [
+  {
+    id:'u1', color:'#E8A020', icon:'🔧',
+    title:'Jechoota Bu\'uuraa', subtitle:'አስፈላጊ ቃላት — Function words',
+    badge:'~33% of text',
+    lessons:[
+      { id:'l1a', title:'Nagaa', icon:'🤝', exercises:[
+        {type:'mcq', word:'Nagaa', prompt:'ይህ ቃል ምን ማለት ነው?', options:['ሰላም / ሰላምታ','ምሳኔ','ቸርነት','ደስታ'], correct:0, hint:'"Nagaa" ማለት "ሰላም" ማለት ነው — ዋነኛ የኦሮሞ ሰላምታ ቃል'},
+        {type:'match', prompt:'ጥንድ አዛምድ — Match pairs', pairs:[{om:'Nagaa',am:'ሰላም'},{om:'Akkam?',am:'እንዴት ነህ?'},{om:'Galatoomaa',am:'አመሰግናለሁ'},{om:'Nagaatti',am:'ደህና ሁን'}]},
+        {type:'mcq', word:'Galatoomaa', prompt:'ትርጉሙ ምን ነው?', options:['ይቅርታ','ደህና ሁን','አመሰግናለሁ','እባክህ'], correct:2, hint:'"Galatoomaa" = አመሰግናለሁ — ምሥጋና'},
+        {type:'fill', sentence:'_____! Attam jirta?', answer:'Nagaa', choices:['Galatoomaa','Nagaa','Eyyee','Miti'], hint:'"ሰላም! እንዴት ነህ?" ማለት ነው'},
+        {type:'mcq', word:'Nagaatti', prompt:'ትርጉሙ ምን ነው?', options:['ሰላምታ','ደህና ሁን (ሲሄዱ)','አመሰግናለሁ','ቆይ'], correct:1, hint:'"Nagaatti" = "ደህና ሁን" — ሲሄዱ የሚባለው ሰላምታ'},
+      ]},
+      { id:'l1b', title:'Eyyee / Miti', icon:'✅', exercises:[
+        {type:'match', prompt:'ምላሾችን አዛምድ', pairs:[{om:'Eyyee',am:'አዎ'},{om:'Miti',am:'አይደለም / አይ'},{om:'Lakkii',am:'አይ (ፍፁም)'},{om:'Dhugaa',am:'እውነት ነው'}]},
+        {type:'mcq', word:'Eyyee', prompt:'ትርጉሙ ምን ነው?', options:['አይ','ምናልባት','አዎ','ወደፊት'], correct:2},
+        {type:'fill', sentence:'_____, nan dhufa.', answer:'Eyyee', choices:['Miti','Lakkii','Eyyee','Dhugaa'], hint:'"አዎ፣ እመጣለሁ" ማለት ነው'},
+        {type:'mcq', word:'Lakkii', prompt:'ትርጉሙ ምን ነው?', options:['አዎ','ምናልባት','ወደፊት','አይ (ጠንካራ)'], correct:3, hint:'"Lakkii" የጠንካራ "አይ" ነው — "Miti" ከዚህ የበለጠ ቀላል ነው'},
+      ]},
+      { id:'l1c', title:'Kuni / Sani', icon:'📍', exercises:[
+        {type:'match', prompt:'ጥንድ አዛምድ', pairs:[{om:'Kuni',am:'ይህ (ቅርብ)'},{om:'Sani',am:'ያ (ሩቅ)'},{om:'Asitti',am:'እዚህ'},{om:'Achitti',am:'እዚያ'}]},
+        {type:'mcq', word:'Asitti koottu!', prompt:'ትርጉሙ ምን ነው?', options:['ሂድ!','እዚህ ና!','ቆም!','ስጠኝ!'], correct:1, hint:'"Koottu" = "ና" — "Asitti" = "እዚህ"'},
+        {type:'fill', sentence:'_____ mana koo dha.', answer:'Kuni', choices:['Sani','Asitti','Kuni','Achitti'], hint:'"ይህ ቤቴ ነው" ማለት ነው'},
+        {type:'mcq', word:'Sani', prompt:'ትርጉሙ ምን ነው?', options:['ይህ (ቅርብ)','ያ (ሩቅ)','እዚህ','ስም'], correct:1},
+      ]},
+    ]
+  },
+  {
+    id:'u2', color:'#3DB558', icon:'⚡',
+    title:'Jechoota Hojii', subtitle:'ዋና ግሦች — Core Verbs',
+    badge:'Top 20 verbs',
+    lessons:[
+      { id:'l2a', title:'Qaba / Barbaada', icon:'✋', exercises:[
+        {type:'match', prompt:'ዋና ግሦችን አዛምድ', pairs:[{om:'Qaba',am:'አለኝ / ይዣለሁ'},{om:'Barbaada',am:'ፈልጋለሁ'},{om:'Beeka',am:'አውቃለሁ'},{om:'Jaalala',am:'ወደዳለሁ'}]},
+        {type:'mcq', word:'Bishaanin barbaada.', prompt:'ትርጉሙ ምን ነው?', options:['ውሃ አለኝ','ውሃ አውቃለሁ','ውሃ እፈልጋለሁ','ውሃ ጠጣሁ'], correct:2, hint:'"Bishaan" = ውሃ · "barbaada" = እፈልጋለሁ'},
+        {type:'fill', sentence:'Maqaan koo _____.', answer:'qaba', choices:['barbaada','beeka','qaba','jaalala'], hint:'"ስሜ አለኝ" — ስምን ሲናገሩ'},
+        {type:'mcq', word:'Beeka', prompt:'ትርጉሙ ምን ነው?', options:['ይዣለሁ','ፈልጋለሁ','አውቃለሁ','ወደዳለሁ'], correct:2},
+        {type:'mcq', word:'Hin beeku.', prompt:'ትርጉሙ ምን ነው?', options:['አልወደደም','አልፈለጉም','አላውቅም','አልያዙም'], correct:2, hint:'"Hin...u" = አልፈለጉም / negative form in Afaan Oromo'},
+      ]},
+      { id:'l2b', title:'Deema / Dhufa', icon:'🚶', exercises:[
+        {type:'match', prompt:'የእንቅስቃሴ ግሦችን አዛምድ', pairs:[{om:'Deema',am:'ሄደ / ሄዳለሁ'},{om:'Dhufa',am:'መጣ / ይመጣል'},{om:'Koottu',am:'ና! (ትዕዛዝ)'},{om:'Dhaabadhu',am:'ቁም! / ቆም!'}]},
+        {type:'mcq', word:'Gara mana deema.', prompt:'ትርጉሙ ምን ነው?', options:['ቤት ውስጥ ቆሞ አለ','ቤት ውስጥ ተቀምጧል','ወደ ቤት ሄደ','ቤቱ ሩቅ ነው'], correct:2, hint:'"Gara" = ወደ · "mana" = ቤት · "deema" = ሄደ'},
+        {type:'fill', sentence:'Guyyaa boruu _____!', answer:'koottu', choices:['deema','dhufa','koottu','dhaabadhu'], hint:'"ነገ ና!" ማለት ነው'},
+        {type:'mcq', word:'Dhufa', prompt:'ትርጉሙ ምን ነው?', options:['ሄደ','ቆም','ይፈልጋል','ይመጣል'], correct:3},
+      ]},
+      { id:'l2c', title:'Ni danda\'a / Qaba', icon:'💪', exercises:[
+        {type:'match', prompt:'Modal ግሦችን አዛምድ', pairs:[{om:'Ni danda\'a',am:'ይችላል / እችላለሁ'},{om:'Hin danda\'u',am:'አይችልም / አልችልም'},{om:'Qaba',am:'አለበት (obligation)'},{om:'Caala',am:'ይሻላል'}]},
+        {type:'mcq', word:'Afaan Oromo dubbachuu ni danda\'a.', prompt:'ትርጉሙ ምን ነው?', options:['አፋን ኦሮሞ አይናገርም','አፋን ኦሮሞ ለማወቅ ፈለጋቸሁ','አፋን ኦሮሞ መናገር እችላለሁ','አፋን ኦሮሞ ከበደኝ'], correct:2, hint:'"dubbachuu" = መናገር · "ni danda\'a" = እችላለሁ'},
+        {type:'fill', sentence:'Hin _____.', answer:'danda\'u', choices:['danda\'a','beeka','danda\'u','qaba'], hint:'"Hin...u" = negative — አልችልም'},
+        {type:'mcq', word:'Caala', prompt:'ትርጉሙ ምን ነው?', options:['አልችልም','አለበት','ይሻላል','ይፈልጋል'], correct:2},
+      ]},
+      { id:'l2d', title:'Nyaata / Dhuga', icon:'🍽️', exercises:[
+        {type:'match', prompt:'የዕለት ግሦችን አዛምድ', pairs:[{om:'Nyaata',am:'ምግብ / ይበላል'},{om:'Dhuga',am:'ጠጣ / ይጠጣል'},{om:'Rafaa',am:'ተኛ / ይተኛል'},{om:'Ka\'a',am:'ተነሳ / ይነሳል'}]},
+        {type:'mcq', word:'Bishaanin dhuga.', prompt:'ትርጉሙ ምን ነው?', options:['ምግብ እበላለሁ','ውሃ እጠጣለሁ','ቡና አዘዘ','ወተት ፈለገ'], correct:1},
+        {type:'fill', sentence:'Ganama _____.', answer:'ka\'a', choices:['rafaa','nyaata','dhuga','ka\'a'], hint:'"ጠዋት ይነሳል / ተነሻ" ማለት ነው'},
+        {type:'mcq', word:'Rafaa', prompt:'ትርጉሙ ምን ነው?', options:['ተናገረ','ሄደ','ጠጣ','ተኛ'], correct:3},
+      ]},
+    ]
+  },
+  {
+    id:'u3', color:'#2196F3', icon:'🗣️',
+    title:'Ibsa Guyyaa', subtitle:'የዕለት ሀረጎች — Daily Phrases',
+    badge:'Survival use',
+    lessons:[
+      { id:'l3a', title:'Gaaffii', icon:'❓', exercises:[
+        {type:'match', prompt:'የጥያቄ ቃላትን አዛምድ', pairs:[{om:'Maal?',am:'ምን?'},{om:'Eessa?',am:'የት?'},{om:'Yoom?',am:'መቼ?'},{om:'Maaliif?',am:'ለምን?'}]},
+        {type:'mcq', word:'Maqaakee maal?', prompt:'ትርጉሙ ምን ነው?', options:['ዕድሜህ ስንት ነው?','ቤትህ የት ነው?','ስምህ ማን ነው?','ስራህ ምን ነው?'], correct:2, hint:'"Maqaa" = ስም · "maal" = ምን'},
+        {type:'fill', sentence:'_____ jiraatta?', answer:'Eessa', choices:['Maal','Eessa','Yoom','Eenyu'], hint:'"የት ትኖራለህ?" ማለት ነው'},
+        {type:'match', prompt:'ተጨማሪ የጥያቄ ቃላት', pairs:[{om:'Eenyu?',am:'ማን?'},{om:'Meeqa?',am:'ስንት?'},{om:'Akkam?',am:'እንዴት?'},{om:'Yoo?',am:'የትኛው?'}]},
+        {type:'mcq', word:'Gatiin meeqa?', prompt:'ትርጉሙ ምን ነው?', options:['ቤቱ የት ነው?','ዋጋው ስንት ነው?','ስምህ ምን ነው?','ጊዜው መቼ ነው?'], correct:1, hint:'"Gatii" = ዋጋ · "meeqa" = ስንት'},
+      ]},
+      { id:'l3b', title:'Gargaarsa', icon:'🆘', exercises:[
+        {type:'mcq', word:'Na gargaari!', prompt:'ትርጉሙ ምን ነው?', options:['ሂድ!','ቆም!','እርዳኝ!','ና!'], correct:2, hint:'"Na gargaari" = "እርዳኝ!" — ዋና ዋና ቃል'},
+        {type:'match', prompt:'የአደጋ ሀረጎችን አዛምድ', pairs:[{om:'Na gargaari!',am:'እርዳኝ!'},{om:'Dhaabadhu!',am:'ቁም! / ቆም!'},{om:'Dokitara waami',am:'ሐኪም ጥራ'},{om:'Bade.',am:'ጠፋ / ጠፍቻለሁ'}]},
+        {type:'mcq', word:'Dokitara waami!', prompt:'ትርጉሙ ምን ነው?', options:['ፖሊስ ጥራ!','ሐኪም ጥራ!','ውሃ አምጣ!','ሂድ!'], correct:1},
+        {type:'fill', sentence:'Maaloo _____.', answer:'na gargaari', choices:['deema','dhaabadhu','na gargaari','koottu'], hint:'"እባክህ እርዳኝ" ማለት ነው'},
+        {type:'mcq', word:'Bade.', prompt:'ትርጉሙ ምን ነው?', options:['ጠፋ / ጠፍቻለሁ','ታሞ','ደረሰ','ሄደ'], correct:0},
+      ]},
+      { id:'l3c', title:'Maaloo / Dhiifama', icon:'🙏', exercises:[
+        {type:'match', prompt:'ስነ ምግባር ቃላትን አዛምድ', pairs:[{om:'Maaloo',am:'እባክህ'},{om:'Dhiifama',am:'ይቅርታ'},{om:'Galatoomaa',am:'አመሰግናለሁ'},{om:'Maashaa',am:'አይዞህ / እንኳን ደስ አለህ'}]},
+        {type:'mcq', word:'Dhiifama!', prompt:'ትርጉሙ ምን ነው?', options:['አመሰግናለሁ','እባክህ','ይቅርታ','ሰላም'], correct:2},
+        {type:'fill', sentence:'_____, bishaanin naaf kenni.', answer:'Maaloo', choices:['Dhiifama','Maaloo','Galatoomaa','Nagaa'], hint:'"እባክህ ውሃ ስጠኝ" ማለት ነው'},
+        {type:'mcq', word:'Maashaa!', prompt:'ይህ መቼ ጥቅም ላይ ይውላል?', options:['ሲሄዱ','ሲናደዱ','እንኳን ደስ ሲሉ / ሲያበረታቱ','ሲያዝኑ'], correct:2, hint:'"Maashaa" = congratulations / well done'},
+      ]},
+    ]
+  },
+  {
+    id:'u4', color:'#8E44AD', icon:'🔢',
+    title:'Lakkoofsa & Yeroo', subtitle:'ቁጥሮች እና ጊዜ — Numbers & Time',
+    badge:'Daily essential',
+    lessons:[
+      { id:'l4a', title:'Lakkoofsa 1–10', icon:'🔢', exercises:[
+        {type:'match', prompt:'ቁጥሮቹን አዛምድ 1–4', pairs:[{om:'Tokko',am:'አንድ'},{om:'Lama',am:'ሁለት'},{om:'Sadii',am:'ሶስት'},{om:'Afur',am:'አራት'}]},
+        {type:'match', prompt:'ቁጥሮቹን አዛምድ 5–10', pairs:[{om:'Shan',am:'አምስት'},{om:'Jaha',am:'ስድስት'},{om:'Torba',am:'ሰባት'},{om:'Kudhan',am:'አስር'}]},
+        {type:'mcq', word:'Saddet', prompt:'ትርጉሙ ምን ነው?', options:['ሰባት','ስምንት','ዘጠኝ','አስር'], correct:1},
+        {type:'fill', sentence:'Ijoolleen _____ qaba.', answer:'lama', choices:['tokko','lama','sadii','afur'], hint:'"ሁለት ልጆች አሉኝ" ማለት ነው'},
+        {type:'mcq', word:'Digdama', prompt:'ትርጉሙ ምን ነው?', options:['አስር','አምስት','ሃያ','ሠላሳ'], correct:2, hint:'"Digdama" = 20 — ሃያ'},
+      ]},
+      { id:'l4b', title:'Guyyaa & Yeroo', icon:'🕐', exercises:[
+        {type:'match', prompt:'የጊዜ ቃላትን አዛምድ', pairs:[{om:'Har\'a',am:'ዛሬ'},{om:'Boru',am:'ነገ'},{om:'Kaleessa',am:'ትናንት'},{om:'Amma',am:'አሁን'}]},
+        {type:'mcq', word:'Sa\'atiin meeqa?', prompt:'ትርጉሙ ምን ነው?', options:['ዛሬ ምንድን ቀን ነው?','ስንት ሰዓት ነው?','ወዴት ነው?','ስንት ዋጋ ነው?'], correct:1, hint:'"Sa\'aatii" = ሰዓት · "meeqa" = ስንት'},
+        {type:'match', prompt:'ቀናትን አዛምድ', pairs:[{om:'Wiixata',am:'ሰኞ'},{om:'Jimaata',am:'አርብ'},{om:'Sanbata',am:'ቅዳሜ'},{om:'Dilbata',am:'እሑድ'}]},
+        {type:'fill', sentence:'_____ si argina!', answer:'Boru', choices:['Kaleessa','Amma','Boru','Har\'a'], hint:'"ነገ እናያለን!" ማለት ነው'},
+        {type:'mcq', word:'Amma', prompt:'ትርጉሙ ምን ነው?', options:['ነገ','ትናንት','ቀደም','አሁን'], correct:3},
+      ]},
+    ]
+  },
+  {
+    id:'u5', color:'#E53935', icon:'👨‍👩‍👧',
+    title:'Maatii & Jireenya', subtitle:'ቤተሰብ እና ቀን — Family & Daily life',
+    badge:'Core nouns',
+    lessons:[
+      { id:'l5a', title:'Maatii', icon:'👨‍👩‍👧', exercises:[
+        {type:'match', prompt:'የቤተሰብ ቃላትን አዛምድ', pairs:[{om:'Haadha',am:'እናት'},{om:'Abbaa',am:'አባት'},{om:'Ilma',am:'ልጅ (ወንድ)'},{om:'Intala',am:'ልጅ (ሴት)'}]},
+        {type:'mcq', word:'Abbaan koo barsiisaa dha.', prompt:'ትርጉሙ ምን ነው?', options:['እናቴ አስተማሪ ናት','ወንድሜ ተማሪ ነው','አባቴ አስተማሪ ነው','እህቴ ሐኪም ናት'], correct:2, hint:'"Abbaa" = አባት · "barsiisaa" = አስተማሪ'},
+        {type:'match', prompt:'ተጨማሪ የቤተሰብ ቃላት', pairs:[{om:'Obbolaa',am:'ወንድም / እህት'},{om:'Dhiira',am:'ባል'},{om:'Niitii',am:'ሚስት'},{om:'Hiriyaa',am:'ጓደኛ'}]},
+        {type:'fill', sentence:'_____ koo mana jira.', answer:'Haadha', choices:['Abbaa','Haadha','Ilma','Hiriyaa'], hint:'"እናቴ ቤት ውስጥ ናት" ማለት ነው'},
+      ]},
+      { id:'l5b', title:'Qaamaa & Fayyaa', icon:'🫀', exercises:[
+        {type:'match', prompt:'የሰውነት ክፍሎችን አዛምድ', pairs:[{om:'Mataa',am:'ራስ'},{om:'Harka',am:'እጅ'},{om:'Ija',am:'ዓይን'},{om:'Garaa',am:'ሆድ'}]},
+        {type:'mcq', word:'Mataan koo na dhukkubsa.', prompt:'ትርጉሙ ምን ነው?', options:['ሆዴ ያምናል','ዓይኔ ያምናል','ራሴ ያምናል','ጀርባዬ ያምናል'], correct:2, hint:'"dhukkubsa" = ያምናል · "Mataa" = ራስ'},
+        {type:'fill', sentence:'Garaankoo _____.', answer:'na dhukkubsa', choices:['gaarii dha','na dhukkubsa','guutuu dha','xiqqaa dha'], hint:'"ሆዴ ያምናል" ማለት ነው'},
+        {type:'mcq', word:'Dhukkubsata.', prompt:'ትርጉሙ ምን ነው?', options:['ደከመው','ጠገበ','ታምሟል','ጠማው'], correct:2},
+      ]},
+      { id:'l5c', title:'Nyaata & Bishaan', icon:'🍽️', exercises:[
+        {type:'match', prompt:'የምግብ ቃላትን አዛምድ', pairs:[{om:'Bishaan',am:'ውሃ'},{om:'Nyaata',am:'ምግብ'},{om:'Buddeena',am:'ዳቦ'},{om:'Bunaa',am:'ቡና'}]},
+        {type:'mcq', word:'Dheebuu qaba.', prompt:'ትርጉሙ ምን ነው?', options:['ጠግቤያለሁ','ተርቤያለሁ','ጠምቶኛል','ደክሞኛል'], correct:2, hint:'"Dheebuu" = ጥም · "qaba" = አለኝ'},
+        {type:'fill', sentence:'Maaloo _____ naaf kenni.', answer:'bishaan', choices:['bunaa','nyaata','bishaan','buddeena'], hint:'"እባክህ ውሃ ስጠኝ" ማለት ነው'},
+        {type:'mcq', word:'Beelaa qaba.', prompt:'ትርጉሙ ምን ነው?', options:['ደስታ አለኝ','ጥም አለኝ','ቁጣ አለኝ','ራብ አለኝ'], correct:3, hint:'"Beelaa" = ረሃብ'},
+        {type:'match', prompt:'ተጨማሪ የምግብ ቃላት', pairs:[{om:'Aannan',am:'ወተት'},{om:'Foon',am:'ስጋ'},{om:'Qamadii',am:'ስንዴ'},{om:'Dhadhaa',am:'ቅቤ'}]},
+      ]},
+    ]
+  },
+  {
+    id:'u6', color:'#00897B', icon:'💡',
+    title:'Walqunnamtii', subtitle:'ቃላት ማጣመሪያ — Connectors',
+    badge:'Sentence glue',
+    lessons:[
+      { id:'l6a', title:'Fi / Garuu', icon:'🔗', exercises:[
+        {type:'match', prompt:'ማጣመሪያ ቃላትን አዛምድ', pairs:[{om:'Fi',am:'እና'},{om:'Garuu',am:'ግን'},{om:'Yookaan',am:'ወይም'},{om:'Akkasumas',am:'እንዲሁም'}]},
+        {type:'mcq', word:'Buna fi aannan.', prompt:'ትርጉሙ ምን ነው?', options:['ቡና ወይም ወተት','ቡና ከወተት ጋር','ቡና ግን ወተት','ቡና አለ'], correct:1, hint:'"Fi" = እና — ቃላቶችን ያጣምራል'},
+        {type:'fill', sentence:'Dafqa _____ gammada.', answer:'garuu', choices:['fi','yookaan','garuu','akkasumas'], hint:'"ደክሞ ግን ደስተኛ ነው" ማለት ነው'},
+        {type:'mcq', word:'Yookaan', prompt:'ትርጉሙ ምን ነው?', options:['እና','ግን','ወይም','ምክንያቱም'], correct:2},
+      ]},
+      { id:'l6b', title:'Sababii / Kanaafuu', icon:'🧠', exercises:[
+        {type:'match', prompt:'ሎጂካዊ ቃላትን አዛምድ', pairs:[{om:'Sababii',am:'ምክንያቱም'},{om:'Kanaafuu',am:'ስለዚህ'},{om:'Yoo',am:'ከሆነ / ቢሆን'},{om:'Yeroo',am:'ሲሆን / ጊዜ'}]},
+        {type:'mcq', word:'Kanaafuu gara mana deema.', prompt:'ትርጉሙ ምን ነው?', options:['ምክንያቱም ወደ ቤት ሄደ','ስለዚህ ወደ ቤት ሄደ','ቢሆን ወደ ቤት ይሄዳል','ጊዜ ሲሆን ይሄዳል'], correct:1, hint:'"Kanaafuu" = ስለዚህ'},
+        {type:'fill', sentence:'_____ rakkoo qabaatte, na waami.', answer:'Yoo', choices:['Sababii','Kanaafuu','Yoo','Yeroo'], hint:'"ችግር ቢኖርህ ጥራኝ" ማለት ነው'},
+        {type:'mcq', word:'Sababii roobni roobe, hin deemne.', prompt:'ትርጉሙ ምን ነው?', options:['ስለዚህ ዝናብ ዘነበ','ምክንያቱም ዝናብ ስለዘነበ አልሄደም','ዝናብ ቢዘንብ ይሄዳል','ዝናብ ሲዘንብ ሄደ'], correct:1, hint:'"roobni roobe" = ዝናብ ዘነበ'},
+        {type:'match', prompt:'ተጨማሪ ማጣመሪያዎች', pairs:[{om:'Dura',am:'ቀደም / ከ...በፊት'},{om:'Booda',am:'ከ...በኋላ'},{om:'Waliin',am:'አብሮ / ጋር'},{om:'Malee',am:'ያለ / ካልሆነ'}]},
+      ]},
+    ]
+  },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let S={
+  xp:0,hearts:5,streak:1,
+  lh:5,correct:0,startTime:0,
+  cu:0,cl:0,ce:0,totalEx:0,
+  sel:null,mSel:null,matched:[],answered:false,
+  mPairs:[],enO:[],amO:[],
+  prog:{}
+};
+try{S.prog=JSON.parse(localStorage.getItem('oroprog')||'{}');}catch(e){}
+
+function saveP(uid,lid){
+  if(!S.prog[uid])S.prog[uid]=[];
+  if(!S.prog[uid].includes(lid))S.prog[uid].push(lid);
+  try{localStorage.setItem('oroprog',JSON.stringify(S.prog));}catch(e){}
+}
+
+function showMap(){
+  document.getElementById('xpd').textContent=S.xp;
+  document.getElementById('htd').textContent=S.hearts;
+  buildMap();showScreen('map');
+}
+
+function buildMap(){
+  const body=document.getElementById('mapBody');body.innerHTML='';
+  UNITS.forEach((unit,ui)=>{
+    const done=S.prog[unit.id]||[];
+    const pct=Math.round(done.length/unit.lessons.length*100);
+    const prevOk=ui===0||(S.prog[UNITS[ui-1].id]||[]).length>=Math.ceil(UNITS[ui-1].lessons.length/2);
+    const card=document.createElement('div');card.className='unit-card';
+    card.innerHTML=`
+      <div class="unit-head" style="background:${unit.color}12;border-bottom:2px solid ${unit.color}25">
+        <div class="unit-icon">${unit.icon}</div>
+        <div class="unit-info">
+          <div class="unit-title" style="color:${unit.color}">${unit.title}</div>
+          <div class="unit-sub">${unit.subtitle}</div>
+        </div>
+        <div class="unit-badge" style="background:${unit.color}18;color:${unit.color}">${unit.badge}</div>
+      </div>
+      <div class="lessons-row" id="lr_${unit.id}"></div>
+      <div class="uprog"><div class="uprog-fill" style="width:${pct}%;background:${unit.color}"></div></div>`;
+    body.appendChild(card);
+    const row=card.querySelector('#lr_'+unit.id);
+    unit.lessons.forEach((les,li)=>{
+      const isDone=done.includes(les.id);
+      const prevD=li===0||done.includes(unit.lessons[li-1].id);
+      const isCur=!isDone&&prevD&&prevOk;
+      const btn=document.createElement('button');
+      btn.className='lb '+(isDone?'done':isCur?'active':'locked');
+      btn.innerHTML=`<div class="li">${isDone?'⭐':isCur?les.icon:'🔒'}</div><div class="ln">${les.title}</div>`;
+      if(isDone||isCur) btn.onclick=()=>startLesson(ui,li);
+      row.appendChild(btn);
+    });
+  });
+}
+
+function startLesson(ui,li){
+  S.cu=ui;S.cl=li;S.ce=0;S.lh=5;S.correct=0;
+  S.startTime=Date.now();
+  S.totalEx=UNITS[ui].lessons[li].exercises.length;
+  showScreen('lesson');renderEx();
+}
+
+function quitLesson(){if(confirm('Dhiisi? · ትምህርቱን ለቅቀህ ትወጣለህ?'))showMap();}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function getEx(){return UNITS[S.cu].lessons[S.cl].exercises[S.ce];}
+
+function renderEx(){
+  const ex=getEx();
+  S.sel=null;S.mSel=null;S.matched=[];S.answered=false;
+  document.getElementById('pb').style.width=(S.ce/S.totalEx*100)+'%';
+  let h='';for(let i=0;i<5;i++)h+=i<S.lh?'❤️':'🖤';
+  document.getElementById('hd').textContent=h;
+  document.getElementById('rp').style.display='none';
+  document.getElementById('rp').className='rp';
+  setck(false,'ILAALI · CHECK');
+  if(ex.type==='mcq')doMCQ(ex);
+  else if(ex.type==='match')doMatch(ex);
+  else if(ex.type==='fill')doFill(ex);
+}
+
+function doMCQ(ex){
+  document.getElementById('lbody').innerHTML=`
+    <div class="ex-type-pill">🔤 Hiiki · ትርጉም</div>
+    <div class="big-word or">${ex.word}</div>
+    <div class="ex-prompt">${ex.prompt}</div>
+    ${ex.hint?`<div class="ex-hint">💡 ${ex.hint}</div>`:''}
+    <div class="opts">${ex.options.map((o,i)=>`
+      <button class="opt" id="o${i}" onclick="pickMCQ(${i})">
+        <span class="ol">${'ABCD'[i]}</span><span>${o}</span>
+      </button>`).join('')}</div>`;
+}
+
+function pickMCQ(i){
+  if(S.answered)return;
+  S.sel=i;
+  document.querySelectorAll('.opt').forEach((o,j)=>o.classList.toggle('sel',j===i));
+  setck(true,'ILAALI · CHECK');
+}
+
+function doMatch(ex){
+  S.mPairs=ex.pairs;
+  S.enO=shuf([...ex.pairs]);S.amO=shuf([...ex.pairs]);
+  document.getElementById('lbody').innerHTML=`
+    <div class="ex-type-pill">🔗 Walsimi · አዛምድ</div>
+    <div class="ex-prompt">${ex.prompt}</div>
+    <div class="ex-hint" style="margin-bottom:16px">💡 Afaan Oromo (left) · አማርኛ (right) — ጠቅ አድርግ ለሁሉም</div>
+    <div class="mg">
+      ${S.enO.map((p,i)=>`<button class="mb or" id="e${i}" onclick="pickM('e',${i},'${esc(p.om)}')">${p.om}</button>`).join('')}
+      ${S.amO.map((p,i)=>`<button class="mb" id="a${i}" onclick="pickM('a',${i},'${esc(p.am)}')">${p.am}</button>`).join('')}
+    </div>`;
+}
+
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+function shuf(a){return a.sort(()=>Math.random()-.5);}
+
+function pickM(side,idx,val){
+  if(S.answered)return;
+  const bid=side+idx,btn=document.getElementById(bid);
+  if(btn.classList.contains('matched'))return;
+  if(S.mSel&&S.mSel.side===side){
+    document.getElementById(S.mSel.side+S.mSel.idx).classList.remove('sel');
+    S.mSel=null;
+  }
+  if(!S.mSel){S.mSel={side,idx,val};btn.classList.add('sel');return;}
+  btn.classList.add('sel');
+  const prev=S.mSel;
+  const omV=side==='e'?val:prev.val,amV=side==='a'?val:prev.val;
+  const pair=S.mPairs.find(p=>p.om===omV);
+  const ok=pair&&pair.am===amV;
+  if(ok){
+    [bid,prev.side+prev.idx].forEach(id=>{
+      const b=document.getElementById(id);b.classList.remove('sel');b.classList.add('matched');
+    });
+    S.matched.push(omV);S.mSel=null;
+    if(S.matched.length===S.mPairs.length){S.correct++;setTimeout(()=>showResult(true,''),300);}
+  } else {
+    [bid,prev.side+prev.idx].forEach(id=>{
+      const b=document.getElementById(id);b.classList.add('bad');
+      setTimeout(()=>b.classList.remove('bad','sel'),500);
+    });
+    S.mSel=null;loseHeart();
+  }
+}
+
+function doFill(ex){
+  document.getElementById('lbody').innerHTML=`
+    <div class="ex-type-pill">✍️ Guuti · ሙላ</div>
+    <div class="ex-prompt">Jechalee sirrii filadhu · ትክክለኛ ቃሉን ምረጥ</div>
+    ${ex.hint?`<div class="ex-hint">💡 ${ex.hint}</div>`:''}
+    <div class="fb-sent">${ex.sentence.replace('_____','<span class="blank" id="bw">_____</span>')}</div>
+    <div class="wb">${shuf([...ex.choices]).map(c=>`<button class="wc" id="wc_${CSS.escape(c)}" onclick="pickFill('${esc(c)}')">${c}</button>`).join('')}</div>`;
+}
+
+function pickFill(val){
+  if(S.answered)return;
+  document.querySelectorAll('.wc').forEach(b=>b.classList.remove('sel'));
+  S.sel=val;
+  const b=document.getElementById('wc_'+CSS.escape(val));if(b)b.classList.add('sel');
+  const bw=document.getElementById('bw');if(bw)bw.textContent=val;
+  setck(true,'ILAALI · CHECK');
+}
+
+function checkAnswer(){
+  if(S.answered)return;
+  const ex=getEx();if(ex.type==='match')return;if(S.sel===null)return;
+  S.answered=true;
+  let ok=false;
+  if(ex.type==='mcq'){
+    ok=S.sel===ex.correct;
+    document.querySelectorAll('.opt').forEach((o,i)=>{
+      o.onclick=null;
+      if(i===ex.correct)o.classList.add('ok');
+      else if(i===S.sel&&!ok)o.classList.add('bad');
+      o.classList.remove('sel');
+    });
+    showResult(ok,ex.options[ex.correct]);
+  } else if(ex.type==='fill'){
+    ok=S.sel===ex.answer;
+    showResult(ok,ex.answer);
+  }
+}
+
+function loseHeart(){
+  S.lh=Math.max(0,S.lh-1);
+  let h='';for(let i=0;i<5;i++)h+=i<S.lh?'❤️':'🖤';
+  document.getElementById('hd').textContent=h;
+}
+
+function showResult(ok,ans){
+  if(!ok)loseHeart();else{S.correct++;S.xp+=10;confetti();}
+  document.getElementById('xpd').textContent=S.xp;
+  const rp=document.getElementById('rp');
+  rp.className='rp '+(ok?'ok':'bad');rp.style.display='block';
+  rp.innerHTML=`<div class="rt">${ok?'🎉 Sirrii! · ትክክል!':'❌ Dogoggora · ትክክል አይደለም'}</div>
+    <div class="ra">${!ok&&ans?`Deebiin sirrii: <strong>${ans}</strong>`:'Baay\'ee gaarii! · ጥሩ!'}</div>
+    <button class="rcb" onclick="nextEx()">${ok?'+10 XP · Itti fufi →':'Galatoomi · ቀጥል →'}</button>`;
+  document.getElementById('ckbtn').style.display='none';
+}
+
+function nextEx(){
+  document.getElementById('ckbtn').style.display='block';
+  S.ce++;
+  if(S.ce>=S.totalEx)endLesson();else renderEx();
+}
+
+function endLesson(){
+  const unit=UNITS[S.cu],les=unit.lessons[S.cl];
+  saveP(unit.id,les.id);S.hearts=Math.min(5,S.hearts+1);
+  const el=Math.round((Date.now()-S.startTime)/1000);
+  const acc=Math.round(S.correct/S.totalEx*100);
+  document.getElementById('rxp').textContent='+'+S.correct*10;
+  document.getElementById('racc').textContent=acc+'%';
+  document.getElementById('rtime').textContent=Math.floor(el/60)+':'+String(el%60).padStart(2,'0');
+  document.getElementById('rsub').textContent=acc>=80?'Baay\'ee gaarii! · በጣም ጥሩ!':acc>=50?'Itti fufi! · ቀጥል!':'Irra deebi\'i! · ደጋግም!';
+  document.getElementById('rem').textContent=acc===100?'🏆':acc>=60?'⭐':'📚';
+  showScreen('results');confetti();
+}
+
+function setck(on,txt){
+  const b=document.getElementById('ckbtn');b.textContent=txt;
+  b.className='ckbtn '+(on?'on':'off');
+}
+
+function confetti(){
+  const w=document.getElementById('cw');w.innerHTML='';
+  const cols=['#E8A020','#3DB558','#2196F3','#E53935','#8E44AD','#00897B'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');p.className='cp';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'3px'};width:${7+Math.random()*7}px;height:${7+Math.random()*7}px;animation:fall ${1+Math.random()*.8}s ease-in ${Math.random()*.4}s forwards`;
+    w.appendChild(p);
+  }
+  setTimeout(()=>w.innerHTML='',2200);
+}
+
+document.getElementById('xpd').textContent=S.xp;
+</script>
+</body>
+</html>

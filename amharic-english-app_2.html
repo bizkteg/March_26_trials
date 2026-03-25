@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ሰላም Learn — Core English</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#58CC02;--gd:#46A302;--gl:#D7FFB8;
+  --blue:#1CB0F6;--bd:#0A8ED4;
+  --red:#FF4B4B;--rl:#FFE6E6;
+  --yellow:#FFC800;--yl:#FFF3CC;
+  --purple:#CE82FF;--orange:#FF9600;
+  --bg:#F0F0F0;--card:#fff;--text:#3C3C3C;--muted:#777;
+  --border:#E0E0E0;--radius:16px;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.screen{display:none;width:100%;max-width:480px;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* HOME */
+#home{background:linear-gradient(155deg,#0d1b2a,#1b3a5c,#0d1b2a);color:#fff;align-items:center;justify-content:center;padding:40px 24px;gap:20px;text-align:center}
+.logo-em{font-size:64px;animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.logo-title{font-size:34px;font-weight:900;letter-spacing:-1px}
+.logo-title b{color:var(--green)}
+.logo-sub{font-size:14px;color:rgba(255,255,255,.55);margin-top:4px}
+.home-tag{background:rgba(255,200,0,.15);border:1px solid rgba(255,200,0,.3);border-radius:99px;padding:8px 18px;font-size:13px;font-weight:700;color:var(--yellow)}
+.home-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.pill{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700}
+.pill span{display:block;font-size:20px;margin-bottom:2px}
+.start-btn{width:100%;background:var(--green);color:#fff;border:none;border-radius:14px;padding:18px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 var(--gd);transition:transform .1s,box-shadow .1s;font-family:'Nunito',sans-serif}
+.start-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--gd)}
+
+/* MAP */
+#map{background:var(--bg)}
+.topbar{background:#fff;border-bottom:2px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.ts{display:flex;align-items:center;gap:5px;font-weight:800;font-size:15px}
+.ts .ic{font-size:18px}
+.map-body{flex:1;overflow-y:auto;padding:20px 16px 100px}
+.unit-card{background:#fff;border-radius:20px;margin-bottom:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.unit-head{padding:16px 20px;display:flex;align-items:center;gap:12px}
+.unit-icon{font-size:28px}
+.unit-title{font-size:16px;font-weight:800}
+.unit-sub{font-size:12px;font-weight:600;opacity:.7;margin-top:1px}
+.unit-coverage{font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px;margin-left:auto;white-space:nowrap}
+.lessons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 16px 16px}
+.lb{border:none;border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:'Nunito',sans-serif;transition:transform .1s}
+.lb:active{transform:scale(.92)}
+.lb .li{font-size:26px}
+.lb .ln{font-size:10px;font-weight:800;text-align:center;line-height:1.2}
+.lb.done{background:var(--gl);color:var(--gd)}
+.lb.current{background:var(--yl);color:#8a6800;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 4px 0 #C49C00}50%{box-shadow:0 4px 0 #C49C00,0 0 0 8px rgba(255,200,0,.2)}}
+.lb.locked{background:#E8E8E8;color:#aaa;cursor:not-allowed}
+.unit-progress{height:6px;background:var(--border);margin:0 16px 16px;border-radius:99px;overflow:hidden}
+.unit-prog-fill{height:100%;background:var(--green);border-radius:99px;transition:width .5s}
+
+/* LESSON */
+#lesson{background:#fff}
+.lh{padding:14px 18px 10px;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--border)}
+.xbtn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);padding:2px}
+.pbw{flex:1;height:14px;background:var(--border);border-radius:99px;overflow:hidden}
+.pb{height:100%;background:var(--green);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.hd{display:flex;gap:2px;font-size:17px}
+.lb-body{flex:1;padding:22px 20px 110px;overflow-y:auto}
+.ex-pill{display:inline-flex;align-items:center;gap:5px;background:#EEF5FF;color:var(--bd);border-radius:99px;padding:5px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px}
+.ex-prompt{font-size:20px;font-weight:800;line-height:1.3;margin-bottom:6px}
+.ex-hint{font-size:13px;color:var(--muted);margin-bottom:18px;background:#f8f8f8;padding:8px 12px;border-radius:10px;border-left:3px solid var(--yellow)}
+.big-word{font-size:36px;font-weight:900;text-align:center;padding:18px;background:linear-gradient(135deg,#f0f8ff,#e8f5ff);border-radius:var(--radius);margin-bottom:18px;border:2px solid #d0eaff;letter-spacing:1px;line-height:1.3}
+
+/* MCQ */
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:2.5px solid var(--border);border-radius:14px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all .15s;background:#fff;font-family:'Nunito',sans-serif;text-align:left;width:100%}
+.opt:hover:not(:disabled){border-color:var(--blue);background:#f0f8ff}
+.opt.sel{border-color:var(--blue);background:#e8f4ff;box-shadow:0 4px 0 var(--bd)}
+.opt.ok{border-color:var(--green);background:var(--gl);box-shadow:0 4px 0 var(--gd)}
+.opt.bad{border-color:var(--red);background:var(--rl);box-shadow:none}
+.ol{width:28px;height:28px;border-radius:8px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.opt.sel .ol{background:var(--blue);color:#fff}
+.opt.ok .ol{background:var(--green);color:#fff}
+.opt.bad .ol{background:var(--red);color:#fff}
+
+/* MATCH */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mb{border:2.5px solid var(--border);border-radius:12px;padding:12px 8px;font-size:14px;font-weight:700;cursor:pointer;background:#fff;font-family:'Nunito',sans-serif;transition:all .15s;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3}
+.mb:hover{border-color:var(--purple)}
+.mb.sel{border-color:var(--purple);background:#f5eeff;box-shadow:0 4px 0 #9B50CC}
+.mb.matched{border-color:var(--green);background:var(--gl);box-shadow:0 4px 0 var(--gd);cursor:default;opacity:.8}
+.mb.bad{border-color:var(--red);background:var(--rl);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* FILL */
+.fb-sentence{font-size:19px;font-weight:700;line-height:1.7;margin-bottom:20px;padding:16px;background:#f8f8f8;border-radius:12px}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--blue);padding:0 4px;color:var(--blue);font-weight:900;transition:all .2s}
+.wb{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.wc{background:#fff;border:2.5px solid var(--border);border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;transition:all .15s;box-shadow:0 3px 0 var(--border);font-family:'Nunito',sans-serif}
+.wc:hover{border-color:var(--blue)}
+.wc.sel{background:#e8f4ff;border-color:var(--blue);box-shadow:0 3px 0 var(--bd)}
+
+/* FEEDBACK BAR */
+.fb-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100}
+.rp{padding:18px 20px 14px;display:none;border-radius:18px 18px 0 0}
+.rp.ok{background:var(--gl)}
+.rp.bad{background:var(--rl)}
+.rt{font-size:17px;font-weight:900;margin-bottom:3px}
+.rp.ok .rt{color:var(--gd)}
+.rp.bad .rt{color:var(--red)}
+.ra{font-size:13px;color:var(--muted);margin-bottom:12px}
+.rcb{width:100%;padding:16px;border-radius:12px;border:none;font-size:16px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif}
+.rp.ok .rcb{background:var(--green);color:#fff;box-shadow:0 5px 0 var(--gd)}
+.rp.bad .rcb{background:var(--red);color:#fff;box-shadow:0 5px 0 #CC2222}
+.ck{width:100%;padding:17px;border:none;font-size:17px;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;border-top:2px solid var(--border)}
+.ck.off{background:#f0f0f0;color:#bbb;cursor:not-allowed}
+.ck.on{background:var(--green);color:#fff}
+
+/* RESULTS */
+#results{background:linear-gradient(155deg,#0d1b2a,#1b3a5c);color:#fff;align-items:center;justify-content:center;padding:40px 24px;gap:20px;text-align:center}
+.res-trophy{font-size:80px;animation:bob 1s ease-in-out 3}
+.res-title{font-size:28px;font-weight:900}
+.res-sub{color:rgba(255,255,255,.55);font-size:14px}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.rs{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 8px}
+.rsn{font-size:26px;font-weight:900}
+.rsl{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em}
+.rs.x .rsn{color:var(--blue)}
+.rs.a .rsn{color:var(--green)}
+.rs.t .rsn{color:var(--yellow)}
+.res-btn{width:100%;background:var(--green);border:none;border-radius:14px;padding:18px;font-size:17px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 6px 0 var(--gd);font-family:'Nunito',sans-serif}
+
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:999}
+.cp{position:absolute;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.am{font-size:1.05em}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <div class="logo-em">🌍</div>
+  <div class="logo-title">ሰላም <b>Learn</b></div>
+  <div class="logo-sub">Master the English that matters most · አስፈላጊ እንግሊዝኛ</div>
+  <div class="home-tag">⚡ 20% of words → 80% of English</div>
+  <div class="home-pills">
+    <div class="pill"><span>🔧</span>Function Words</div>
+    <div class="pill"><span>⚡</span>Core Verbs</div>
+    <div class="pill"><span>🗣️</span>Survival Phrases</div>
+    <div class="pill"><span>🔢</span>Numbers &amp; Time</div>
+    <div class="pill"><span>👤</span>People &amp; World</div>
+    <div class="pill"><span>💡</span>Connectors</div>
+  </div>
+  <button class="start-btn" onclick="showMap()">ጀምር — Start Learning</button>
+</div>
+
+<!-- MAP -->
+<div id="map" class="screen">
+  <div class="topbar">
+    <div class="ts"><span class="ic">🔥</span><span style="color:var(--orange)" id="stk">1</span></div>
+    <div class="ts"><span class="ic">⚡</span><span style="color:var(--blue)" id="xpd">0</span> XP</div>
+    <div class="ts"><span class="ic">❤️</span><span style="color:var(--red)" id="htd">5</span></div>
+  </div>
+  <div class="map-body" id="mapBody"></div>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="screen">
+  <div class="lh">
+    <button class="xbtn" onclick="confirmQuit()">✕</button>
+    <div class="pbw"><div class="pb" id="pb" style="width:0%"></div></div>
+    <div class="hd" id="hd">❤️❤️❤️❤️❤️</div>
+  </div>
+  <div class="lb-body" id="lbb"></div>
+  <div class="fb-bar" id="fbb">
+    <div class="rp" id="rp"></div>
+    <button class="ck off" id="ck" onclick="check()">CHECK</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <div class="res-trophy" id="rtrophy">🏆</div>
+  <div class="res-title">Lesson Complete!</div>
+  <div class="res-sub" id="rsub">ጥሩ ሥራ! Great work!</div>
+  <div class="res-grid">
+    <div class="rs x"><div class="rsn" id="rxp">+0</div><div class="rsl">XP Earned</div></div>
+    <div class="rs a"><div class="rsn" id="racc">0%</div><div class="rsl">Accuracy</div></div>
+    <div class="rs t"><div class="rsn" id="rtime">0:00</div><div class="rsl">Time</div></div>
+  </div>
+  <button class="res-btn" onclick="showMap()">Continue →</button>
+</div>
+
+<div class="confetti-wrap" id="conf"></div>
+
+<script>
+const UNITS = [
+  {
+    id:'u1',color:'#1CB0F6',icon:'🔧',title:'Function Words',subtitle:'the, is, I, you, this, that…',coverage:'~33% of text',
+    lessons:[
+      {id:'u1l1',title:'"To Be"',icon:'📌',exercises:[
+        {type:'mcq',prompt:'What does "ነው" (new) mean?',word:'ነው',options:['I am','He / She is','We are','You are'],correct:1,hint:'The most common verb in any language'},
+        {type:'match',prompt:'Match: forms of "to be"',pairs:[{en:'I am',am:'ነኝ'},{en:'You are',am:'ነህ / ነሽ'},{en:'He / She is',am:'ነው / ናት'},{en:'We are',am:'ነን'}]},
+        {type:'mcq',prompt:'Translate',word:'This is a book',options:['ይህ መጽሐፍ ነው','ያ ቤት ነው','ይህ ትምህርት ቤት ነው','ይህ ውሃ ነው'],correct:0,hint:'"ይህ" = this, "መጽሐፍ" = book'},
+        {type:'fill',sentence:'She _____ my sister.',answer:'is',choices:['am','is','are','be'],hint:'Third person singular form of "to be"'},
+        {type:'mcq',prompt:'Translate',word:'They are students',options:['እነሱ መምህራን ናቸው','እነሱ ተማሪዎች ናቸው','እኛ ተማሪዎች ነን','አንተ ተማሪ ነህ'],correct:1},
+      ]},
+      {id:'u1l2',title:'Pronouns',icon:'👤',exercises:[
+        {type:'match',prompt:'Match pronouns',pairs:[{en:'I',am:'እኔ'},{en:'You',am:'አንተ / አንቺ'},{en:'He / She',am:'እሱ / እሷ'},{en:'They',am:'እነሱ'}]},
+        {type:'mcq',prompt:'How do you say "we"?',word:'We',options:['እነሱ','አንተ','እኛ','እሱ'],correct:2},
+        {type:'match',prompt:'Match possessives',pairs:[{en:'My',am:'የእኔ / -ዬ'},{en:'Your',am:'የአንተ / -ህ'},{en:'His / Her',am:'የእሱ / የእሷ'},{en:'Our',am:'የእኛ / -ን'}]},
+        {type:'fill',sentence:'_____ name is Sara.',answer:'My',choices:['My','Your','His','Our'],hint:'First person possessive — "የእኔ"'},
+        {type:'mcq',prompt:'Translate',word:'የእነሱ ቤት ትልቅ ነው',options:['Our house is big','His house is big','Their house is big','Your house is big'],correct:2},
+      ]},
+      {id:'u1l3',title:'This / That',icon:'📍',exercises:[
+        {type:'match',prompt:'Match demonstratives',pairs:[{en:'This (near)',am:'ይህ / ይህቺ'},{en:'That (far)',am:'ያ / ያቺ'},{en:'Here',am:'እዚህ'},{en:'There',am:'እዚያ'}]},
+        {type:'mcq',prompt:'Translate',word:'Come here!',options:['እዚያ ሂድ!','እዚህ ና!','ቆም!','ሂድ!'],correct:1},
+        {type:'fill',sentence:'_____ is my phone.',answer:'This',choices:['This','That','Here','There'],hint:'Near object — ይህ'},
+        {type:'mcq',prompt:'What does "ያ" mean?',word:'ያ',options:['This (near me)','That (far away)','Here','Where'],correct:1},
+      ]},
+    ]
+  },
+  {
+    id:'u2',color:'#58CC02',icon:'⚡',title:'Core Verbs',subtitle:'have, go, want, know, can…',coverage:'Top 20 verbs',
+    lessons:[
+      {id:'u2l1',title:'Have & Want',icon:'✋',exercises:[
+        {type:'mcq',prompt:'Translate',word:'አለኝ (alleñ)',options:['I want','I have','I know','I see'],correct:1,hint:'"አለ" = exist/have — most essential Amharic verb'},
+        {type:'match',prompt:'Match key verbs',pairs:[{en:'I have',am:'አለኝ'},{en:'I want',am:'እፈልጋለሁ'},{en:'I need',am:'ያስፈልጋኛል'},{en:'I like',am:'ወደዳለሁ'}]},
+        {type:'fill',sentence:'I _____ a question.',answer:'have',choices:['want','have','know','need'],hint:'Possession verb — አለኝ'},
+        {type:'mcq',prompt:'Translate',word:'ምን ትፈልጋለህ?',options:['Where do you go?','What do you have?','What do you want?','How are you?'],correct:2},
+        {type:'mcq',prompt:'How do you say "I need help"?',word:'I need help',options:['እርዳታ አለኝ','እርዳታ እፈልጋለሁ','እርዳታ ያስፈልጋኛል','እርዳታ አይደለም'],correct:2,hint:'"ያስፈልጋኛል" = it is needed by me'},
+      ]},
+      {id:'u2l2',title:'Go, Come & Give',icon:'🚶',exercises:[
+        {type:'match',prompt:'Match movement verbs',pairs:[{en:'Go / I go',am:'ሂድ / እሄዳለሁ'},{en:'Come / came',am:'ና / መጣ'},{en:'Give',am:'ስጥ / ሰጠ'},{en:'Take',am:'ውሰድ / ወሰደ'}]},
+        {type:'mcq',prompt:'Translate',word:'እዚህ ና!',options:['Go away!','Come here!','Give me!','Stay here!'],correct:1},
+        {type:'fill',sentence:'Please _____ me the key.',answer:'give',choices:['take','bring','give','send'],hint:'"ስጥ" in English'},
+        {type:'mcq',prompt:'Translate',word:'I am going to Addis Ababa',options:['አዲስ አበባ መጣ','አዲስ አበባ እሄዳለሁ','አዲስ አበባ ቆይ','አዲስ አበባ ሰጠ'],correct:1},
+        {type:'mcq',prompt:'What does "ወሰደ" mean?',word:'ወሰደ',options:['He gave','He came','He took','He went'],correct:2},
+      ]},
+      {id:'u2l3',title:'Know, See & Think',icon:'👁️',exercises:[
+        {type:'match',prompt:'Match mental verbs',pairs:[{en:'I know',am:'አውቃለሁ'},{en:'I see',am:'አያለሁ'},{en:'I think',am:'አስባለሁ'},{en:'I understand',am:'ተረዳሁ'}]},
+        {type:'mcq',prompt:'Translate',word:'አያለሁ',options:['I hear','I know','I see','I think'],correct:2},
+        {type:'fill',sentence:'I don\'t _____ the answer.',answer:'know',choices:['see','know','say','think'],hint:'"አውቅም" = I don\'t know'},
+        {type:'mcq',prompt:'How do you say "I think so"?',word:'I think so',options:['አውቃለሁ','አያለሁ','እመስለኛል','ተረዳሁ'],correct:2,hint:'"እመስለኛል" = it seems to me'},
+        {type:'mcq',prompt:'Translate urgent phrase',word:'አልተረዳሁም',options:['I agree','I don\'t understand','I can\'t see','I forgot'],correct:1},
+      ]},
+      {id:'u2l4',title:'Can, Must & Should',icon:'💪',exercises:[
+        {type:'match',prompt:'Match modal verbs',pairs:[{en:'I can',am:'እችላለሁ'},{en:'I can\'t',am:'አልችልም'},{en:'Must / Have to',am:'መሆን አለበት'},{en:'Should',am:'ይሻላል'}]},
+        {type:'mcq',prompt:'Translate',word:'እችላለሁ',options:['I must','I should','I can','I want'],correct:2},
+        {type:'fill',sentence:'You _____ see a doctor.',answer:'should',choices:['can','must','should','will'],hint:'Advice — "ይሻላል"'},
+        {type:'mcq',prompt:'How do you say "I can\'t come today"?',word:'I can\'t come today',options:['ዛሬ መምጣት አልፈልግም','ዛሬ መምጣት አልችልም','ዛሬ ልምጣ ይሻላል','ዛሬ መምጣት አለብኝ'],correct:1},
+      ]},
+    ]
+  },
+  {
+    id:'u3',color:'#FF9600',icon:'🗣️',title:'Survival Phrases',subtitle:'Real conversations from day one',coverage:'Daily use',
+    lessons:[
+      {id:'u3l1',title:'Questions',icon:'❓',exercises:[
+        {type:'match',prompt:'Match question words',pairs:[{en:'What?',am:'ምን?'},{en:'Where?',am:'የት?'},{en:'When?',am:'መቼ?'},{en:'Why?',am:'ለምን?'}]},
+        {type:'mcq',prompt:'Translate',word:'How much does it cost?',options:['ስምህ ማን ነው?','ምን ያህል ዋጋ ነው?','የት ነህ?','ስንት ሰዓት ነው?'],correct:1,hint:'Key market phrase in Ethiopia'},
+        {type:'fill',sentence:'_____ is the nearest hospital?',answer:'Where',choices:['What','Where','When','How'],hint:'"የት" = where'},
+        {type:'mcq',prompt:'What does "ለምን?" mean?',word:'ለምን?',options:['How?','Who?','Why?','When?'],correct:2},
+        {type:'match',prompt:'More question words',pairs:[{en:'Who?',am:'ማን?'},{en:'How?',am:'እንዴት?'},{en:'How many?',am:'ስንት?'},{en:'Which?',am:'የትኛው?'}]},
+      ]},
+      {id:'u3l2',title:'Yes / No / Maybe',icon:'🤔',exercises:[
+        {type:'match',prompt:'Match responses',pairs:[{en:'Yes',am:'አዎ / እሺ'},{en:'No',am:'አይ / አይደለም'},{en:'Maybe',am:'ምናልባት'},{en:'Of course!',am:'በእርግጥ!'}]},
+        {type:'mcq',prompt:'Translate',word:'ምናልባት',options:['Never','Always','Maybe','Sometimes'],correct:2},
+        {type:'fill',sentence:'_____, I understand now.',answer:'Yes',choices:['No','Maybe','Yes','Please'],hint:'Affirmative — "አዎ"'},
+        {type:'mcq',prompt:'How do you say "Not at all / No problem"?',word:'No problem',options:['አይ','ምናልባት','ምንም አይደለም','ይቅርታ'],correct:2},
+      ]},
+      {id:'u3l3',title:'Help & Emergency',icon:'🆘',exercises:[
+        {type:'mcq',prompt:'Translate the urgent phrase',word:'Help me!',options:['ሂድ!','ቁም!','እርዳኝ!','ና!'],correct:2,hint:'The most important phrase to know'},
+        {type:'match',prompt:'Match emergency phrases',pairs:[{en:'Help!',am:'እርዳ!'},{en:'Stop!',am:'ቁም!'},{en:'Call a doctor',am:'ሐኪም ጥራ'},{en:'I am lost',am:'ጠፋሁ'}]},
+        {type:'mcq',prompt:'Translate',word:'ሐኪም ጥራ!',options:['Go away!','Call a doctor!','I need water!','Where is the hospital?'],correct:1},
+        {type:'fill',sentence:'Please _____ the police!',answer:'call',choices:['call','find','get','help'],hint:'"ጥራ" = call/summon'},
+        {type:'mcq',prompt:'What does "ጠፋሁ" mean?',word:'ጠፋሁ',options:['I am hungry','I am tired','I am lost','I am sick'],correct:2},
+      ]},
+    ]
+  },
+  {
+    id:'u4',color:'#CE82FF',icon:'🔢',title:'Numbers & Time',subtitle:'Counting, clock, days, dates',coverage:'Daily essential',
+    lessons:[
+      {id:'u4l1',title:'Numbers 1–20',icon:'🔢',exercises:[
+        {type:'match',prompt:'Match numbers 1–4',pairs:[{en:'1 — One',am:'አንድ'},{en:'2 — Two',am:'ሁለት'},{en:'3 — Three',am:'ሶስት'},{en:'4 — Four',am:'አራት'}]},
+        {type:'match',prompt:'Match numbers 5–10',pairs:[{en:'5 — Five',am:'አምስት'},{en:'7 — Seven',am:'ሰባት'},{en:'8 — Eight',am:'ስምንት'},{en:'10 — Ten',am:'አስር'}]},
+        {type:'mcq',prompt:'Translate',word:'ስምንት',options:['Six','Seven','Eight','Nine'],correct:2},
+        {type:'fill',sentence:'I want _____ coffees please.',answer:'two',choices:['two','once','first','more'],hint:'"ሁለት" in English'},
+        {type:'mcq',prompt:'How do you say "twenty" in Amharic?',word:'20 — Twenty',options:['አስር','ሠላሳ','ሃያ','አርባ'],correct:2},
+      ]},
+      {id:'u4l2',title:'Time & Days',icon:'🕐',exercises:[
+        {type:'match',prompt:'Match time words',pairs:[{en:'Today',am:'ዛሬ'},{en:'Tomorrow',am:'ነገ'},{en:'Yesterday',am:'ትናንት'},{en:'Now',am:'አሁን'}]},
+        {type:'mcq',prompt:'Translate',word:'ስንት ሰዓት ነው?',options:['How far is it?','What day is it?','What time is it?','When does it open?'],correct:2},
+        {type:'match',prompt:'Match days',pairs:[{en:'Monday',am:'ሰኞ'},{en:'Friday',am:'አርብ'},{en:'Saturday',am:'ቅዳሜ'},{en:'Sunday',am:'እሑድ'}]},
+        {type:'fill',sentence:'See you _____!',answer:'tomorrow',choices:['yesterday','now','tomorrow','today'],hint:'"ነገ" in English'},
+        {type:'mcq',prompt:'What does "አሁን" mean?',word:'አሁን',options:['Later','Yesterday','Soon','Now'],correct:3},
+      ]},
+    ]
+  },
+  {
+    id:'u5',color:'#FF4B4B',icon:'🌍',title:'People & World',subtitle:'Family, body, food, places',coverage:'Core nouns',
+    lessons:[
+      {id:'u5l1',title:'Family',icon:'👨‍👩‍👧',exercises:[
+        {type:'match',prompt:'Match family words',pairs:[{en:'Mother',am:'እናት'},{en:'Father',am:'አባት'},{en:'Child / Son',am:'ልጅ'},{en:'Sister',am:'እህት'}]},
+        {type:'mcq',prompt:'Translate',word:'አባቴ መምህር ነው',options:['My mother is a teacher','My brother is a student','My father is a teacher','My sister works here'],correct:2},
+        {type:'match',prompt:'More family',pairs:[{en:'Brother',am:'ወንድም'},{en:'Husband',am:'ባል'},{en:'Wife',am:'ሚስት'},{en:'Friend',am:'ጓደኛ'}]},
+        {type:'fill',sentence:'She is my _____ — we have the same parents.',answer:'sister',choices:['mother','sister','wife','friend'],hint:'"እህቴ" in English'},
+      ]},
+      {id:'u5l2',title:'Body & Health',icon:'🫀',exercises:[
+        {type:'match',prompt:'Match body words',pairs:[{en:'Head',am:'ራስ'},{en:'Hand',am:'እጅ'},{en:'Eye',am:'ዓይን'},{en:'Stomach',am:'ሆድ'}]},
+        {type:'mcq',prompt:'Critical phrase — translate',word:'My head hurts',options:['ሆዴ ያምናል','ዓይኔ ያምናል','ራሴ ያምናል','ጀርባዬ ያምናል'],correct:2,hint:'"ያምናል" = it hurts'},
+        {type:'fill',sentence:'I have pain in my _____.',answer:'stomach',choices:['stomach','head','heart','back'],hint:'"ሆድ" in English'},
+        {type:'mcq',prompt:'What does "ታሞኛል" mean?',word:'ታሞኛል',options:['I am tired','I am hungry','I am sick','I am hurt'],correct:2},
+      ]},
+      {id:'u5l3',title:'Food & Water',icon:'🍽️',exercises:[
+        {type:'match',prompt:'Match food basics',pairs:[{en:'Water',am:'ውሃ'},{en:'Food',am:'ምግብ'},{en:'Bread',am:'ዳቦ'},{en:'Coffee',am:'ቡና'}]},
+        {type:'mcq',prompt:'Most important phrase?',word:'I am thirsty',options:['ጠግቤያለሁ','ተርቤያለሁ','ጠምቶኛል','ታሞኛል'],correct:2,hint:'"ጠምቶኛል" = thirst has come to me'},
+        {type:'fill',sentence:'Can I have some _____, please?',answer:'water',choices:['water','fire','money','help'],hint:'"ውሃ" in English'},
+        {type:'mcq',prompt:'Translate',word:'ተርቤያለሁ',options:['I am full','I am tired','I am sick','I am hungry'],correct:3},
+        {type:'match',prompt:'More food words',pairs:[{en:'Milk',am:'ወተት'},{en:'Rice',am:'ሩዝ'},{en:'Egg',am:'እንቁላል'},{en:'Salt',am:'ጨው'}]},
+      ]},
+    ]
+  },
+  {
+    id:'u6',color:'#1CB0F6',icon:'💡',title:'Connectors & Logic',subtitle:'and, but, because, so, if…',coverage:'Sentence glue',
+    lessons:[
+      {id:'u6l1',title:'And, But, Or',icon:'🔗',exercises:[
+        {type:'match',prompt:'Match conjunctions',pairs:[{en:'And',am:'እና / ደግሞ'},{en:'But',am:'ግን'},{en:'Or',am:'ወይም'},{en:'Also',am:'እንዲሁም'}]},
+        {type:'mcq',prompt:'Complete: "I want tea _____ not coffee"',word:'choose the connector',options:['and','or','but','so'],correct:2,hint:'Contrast word — "ግን"'},
+        {type:'fill',sentence:'I am tired _____ happy.',answer:'but',choices:['and','but','or','so'],hint:'Contrast — ግን'},
+        {type:'mcq',prompt:'Translate',word:'ወይም',options:['And','But','Or','Because'],correct:2},
+      ]},
+      {id:'u6l2',title:'Because, So & If',icon:'🧠',exercises:[
+        {type:'match',prompt:'Match logical connectors',pairs:[{en:'Because',am:'ምክንያቱም'},{en:'So / Therefore',am:'ስለዚህ'},{en:'If',am:'ከሆነ / ቢሆን'},{en:'When',am:'ሲሆን / ሲ-'}]},
+        {type:'fill',sentence:'_____ you are tired, please rest.',answer:'If',choices:['Because','If','When','So'],hint:'Conditional — "ቢሆን"'},
+        {type:'mcq',prompt:'What does "ስለዚህ" mean?',word:'ስለዚህ',options:['Because','If','Therefore / So','When'],correct:2},
+        {type:'mcq',prompt:'Translate',word:'ምክንያቱም ቸኩያለሁ',options:['So I am late','Because I am in a hurry','If I hurry','When I rush'],correct:1},
+        {type:'match',prompt:'More connectors',pairs:[{en:'Before',am:'ከ... በፊት'},{en:'After',am:'ከ... በኋላ'},{en:'Without',am:'ያለ'},{en:'With',am:'ከ / ጋር'}]},
+      ]},
+    ]
+  },
+];
+
+let S={
+  xp:0,hearts:5,streak:1,
+  lessonHearts:5,correct:0,startTime:0,
+  cu:0,cl:0,ce:0,totalEx:0,
+  sel:null,matchSel:null,matched:[],answered:false,
+  matchPairs:[],enOrder:[],amOrder:[],
+  progress:{}
+};
+
+try{ S.progress=JSON.parse(localStorage.getItem('slprog2')||'{}'); }catch(e){}
+
+function save(uid,lid){
+  if(!S.progress[uid]) S.progress[uid]=[];
+  if(!S.progress[uid].includes(lid)) S.progress[uid].push(lid);
+  try{localStorage.setItem('slprog2',JSON.stringify(S.progress));}catch(e){}
+}
+
+function showMap(){
+  document.getElementById('xpd').textContent=S.xp;
+  document.getElementById('htd').textContent=S.hearts;
+  buildMap();
+  showScreen('map');
+}
+
+function buildMap(){
+  const body=document.getElementById('mapBody');
+  body.innerHTML='';
+  UNITS.forEach((unit,ui)=>{
+    const done=S.progress[unit.id]||[];
+    const pct=Math.round(done.length/unit.lessons.length*100);
+    const prevOk=ui===0||(S.progress[UNITS[ui-1].id]||[]).length>=Math.ceil(UNITS[ui-1].lessons.length/2);
+
+    const card=document.createElement('div');
+    card.className='unit-card';
+    card.innerHTML=`
+      <div class="unit-head" style="background:${unit.color}18;border-bottom:2px solid ${unit.color}30">
+        <div class="unit-icon">${unit.icon}</div>
+        <div><div class="unit-title" style="color:${unit.color}">${unit.title}</div><div class="unit-sub">${unit.subtitle}</div></div>
+        <div class="unit-coverage" style="background:${unit.color}20;color:${unit.color}">${unit.coverage}</div>
+      </div>
+      <div class="lessons-grid" id="lg_${unit.id}"></div>
+      <div class="unit-progress"><div class="unit-prog-fill" style="width:${pct}%;background:${unit.color}"></div></div>`;
+    body.appendChild(card);
+
+    const grid=card.querySelector('#lg_'+unit.id);
+    unit.lessons.forEach((lesson,li)=>{
+      const isDone=done.includes(lesson.id);
+      const prevDone=li===0||done.includes(unit.lessons[li-1].id);
+      const isCurrent=!isDone&&prevDone&&prevOk;
+      const btn=document.createElement('button');
+      btn.className='lb '+(isDone?'done':isCurrent?'current':'locked');
+      btn.innerHTML=`<div class="li">${isDone?'⭐':(!isCurrent)?'🔒':lesson.icon}</div><div class="ln">${lesson.title}</div>`;
+      if(isDone||isCurrent) btn.onclick=()=>startLesson(ui,li);
+      grid.appendChild(btn);
+    });
+  });
+}
+
+function startLesson(ui,li){
+  S.cu=ui; S.cl=li; S.ce=0;
+  S.lessonHearts=5; S.correct=0;
+  S.startTime=Date.now();
+  S.totalEx=UNITS[ui].lessons[li].exercises.length;
+  showScreen('lesson');
+  renderEx();
+}
+
+function confirmQuit(){ if(confirm('Quit this lesson?')) showMap(); }
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function getEx(){ return UNITS[S.cu].lessons[S.cl].exercises[S.ce]; }
+
+function renderEx(){
+  const ex=getEx();
+  S.sel=null; S.matchSel=null; S.matched=[]; S.answered=false;
+  document.getElementById('pb').style.width=(S.ce/S.totalEx*100)+'%';
+  let h=''; for(let i=0;i<5;i++) h+=i<S.lessonHearts?'❤️':'🖤';
+  document.getElementById('hd').textContent=h;
+  const rp=document.getElementById('rp');
+  rp.style.display='none'; rp.className='rp';
+  setck(false,'CHECK');
+  if(ex.type==='mcq') doMCQ(ex);
+  else if(ex.type==='match') doMatch(ex);
+  else if(ex.type==='fill') doFill(ex);
+}
+
+function doMCQ(ex){
+  const isAm=/[\u1200-\u137F]/.test(ex.word||'');
+  document.getElementById('lbb').innerHTML=`
+    <div class="ex-pill">🔤 Translate</div>
+    <div class="big-word ${isAm?'am':''}">${ex.word||''}</div>
+    <div class="ex-prompt">${ex.prompt}</div>
+    ${ex.hint?`<div class="ex-hint">💡 ${ex.hint}</div>`:''}
+    <div class="opts">${ex.options.map((o,i)=>`
+      <button class="opt" id="o${i}" onclick="pickMCQ(${i})">
+        <span class="ol">${'ABCD'[i]}</span><span>${o}</span>
+      </button>`).join('')}</div>`;
+}
+
+function pickMCQ(i){
+  if(S.answered) return;
+  S.sel=i;
+  document.querySelectorAll('.opt').forEach((o,j)=>o.classList.toggle('sel',j===i));
+  setck(true,'CHECK');
+}
+
+function doMatch(ex){
+  S.matchPairs=ex.pairs;
+  S.enOrder=shuffle([...ex.pairs]);
+  S.amOrder=shuffle([...ex.pairs]);
+  document.getElementById('lbb').innerHTML=`
+    <div class="ex-pill">🔗 Match pairs</div>
+    <div class="ex-prompt">${ex.prompt}</div>
+    <div class="ex-hint" style="margin-bottom:16px">💡 Tap one word from each side to match</div>
+    <div class="mg">
+      ${S.enOrder.map((p,i)=>`<button class="mb" id="e${i}" onclick="pickM('e',${i},'${esc(p.en)}')">${p.en}</button>`).join('')}
+      ${S.amOrder.map((p,i)=>`<button class="mb am" id="a${i}" onclick="pickM('a',${i},'${esc(p.am)}')">${p.am}</button>`).join('')}
+    </div>`;
+}
+
+function esc(s){ return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+function shuffle(a){ return a.sort(()=>Math.random()-.5); }
+
+function pickM(side,idx,val){
+  if(S.answered) return;
+  const bid=side+idx, btn=document.getElementById(bid);
+  if(btn.classList.contains('matched')) return;
+  if(S.matchSel&&S.matchSel.side===side){
+    document.getElementById(S.matchSel.side+S.matchSel.idx).classList.remove('sel');
+    S.matchSel=null;
+  }
+  if(!S.matchSel){ S.matchSel={side,idx,val}; btn.classList.add('sel'); return; }
+  btn.classList.add('sel');
+  const prev=S.matchSel;
+  const enV=side==='e'?val:prev.val, amV=side==='a'?val:prev.val;
+  const pair=S.matchPairs.find(p=>p.en===enV);
+  const ok=pair&&pair.am===amV;
+  if(ok){
+    [bid,prev.side+prev.idx].forEach(id=>{
+      const b=document.getElementById(id);
+      b.classList.remove('sel'); b.classList.add('matched');
+    });
+    S.matched.push(enV); S.matchSel=null;
+    if(S.matched.length===S.matchPairs.length){ S.correct++; setTimeout(()=>showResult(true,''),300); }
+  } else {
+    [bid,prev.side+prev.idx].forEach(id=>{
+      const b=document.getElementById(id);
+      b.classList.add('bad');
+      setTimeout(()=>b.classList.remove('bad','sel'),500);
+    });
+    S.matchSel=null; loseHeart();
+  }
+}
+
+function doFill(ex){
+  document.getElementById('lbb').innerHTML=`
+    <div class="ex-pill">✍️ Fill the blank</div>
+    <div class="ex-prompt">Choose the correct word</div>
+    ${ex.hint?`<div class="ex-hint">💡 ${ex.hint}</div>`:''}
+    <div class="fb-sentence">${ex.sentence.replace('_____','<span class="blank" id="bw">_____</span>')}</div>
+    <div class="wb">${shuffle([...ex.choices]).map(c=>`<button class="wc" id="wc_${CSS.escape(c)}" onclick="pickFill('${esc(c)}')">${c}</button>`).join('')}</div>`;
+}
+
+function pickFill(val){
+  if(S.answered) return;
+  document.querySelectorAll('.wc').forEach(b=>b.classList.remove('sel'));
+  S.sel=val;
+  const btn=document.getElementById('wc_'+CSS.escape(val));
+  if(btn) btn.classList.add('sel');
+  const bw=document.getElementById('bw');
+  if(bw) bw.textContent=val;
+  setck(true,'CHECK');
+}
+
+function check(){
+  if(S.answered) return;
+  const ex=getEx();
+  if(ex.type==='match') return;
+  if(S.sel===null) return;
+  S.answered=true;
+  let ok=false;
+  if(ex.type==='mcq'){
+    ok=S.sel===ex.correct;
+    document.querySelectorAll('.opt').forEach((o,i)=>{
+      o.onclick=null;
+      if(i===ex.correct) o.classList.add('ok');
+      else if(i===S.sel&&!ok) o.classList.add('bad');
+      o.classList.remove('sel');
+    });
+    showResult(ok,ex.options[ex.correct]);
+  } else if(ex.type==='fill'){
+    ok=S.sel===ex.answer;
+    showResult(ok,ex.answer);
+  }
+}
+
+function loseHeart(){
+  S.lessonHearts=Math.max(0,S.lessonHearts-1);
+  let h=''; for(let i=0;i<5;i++) h+=i<S.lessonHearts?'❤️':'🖤';
+  document.getElementById('hd').textContent=h;
+}
+
+function showResult(ok,ans){
+  if(!ok) loseHeart(); else{ S.correct++; S.xp+=10; confetti(); }
+  document.getElementById('xpd').textContent=S.xp;
+  const rp=document.getElementById('rp');
+  rp.className='rp '+(ok?'ok':'bad');
+  rp.style.display='block';
+  rp.innerHTML=`<div class="rt">${ok?'🎉 Correct!':'❌ Incorrect'}</div>
+    <div class="ra">${!ok&&ans?`Correct answer: <strong>${ans}</strong>`:'Well done, keep going!'}</div>
+    <button class="rcb" onclick="nextEx()">${ok?'+10 XP · Continue →':'Got it · Continue →'}</button>`;
+  document.getElementById('ck').style.display='none';
+}
+
+function nextEx(){
+  document.getElementById('ck').style.display='block';
+  S.ce++;
+  if(S.ce>=S.totalEx) endLesson(); else renderEx();
+}
+
+function endLesson(){
+  const unit=UNITS[S.cu], lesson=unit.lessons[S.cl];
+  save(unit.id,lesson.id);
+  S.hearts=Math.min(5,S.hearts+1);
+  const el=Math.round((Date.now()-S.startTime)/1000);
+  const acc=Math.round(S.correct/S.totalEx*100);
+  document.getElementById('rxp').textContent='+'+S.correct*10;
+  document.getElementById('racc').textContent=acc+'%';
+  document.getElementById('rtime').textContent=Math.floor(el/60)+':'+String(el%60).padStart(2,'0');
+  document.getElementById('rsub').textContent=acc>=80?'ጥሩ ሥራ! Excellent!':acc>=50?'Good effort — keep going!':'Practice makes perfect!';
+  document.getElementById('rtrophy').textContent=acc===100?'🏆':acc>=60?'🌟':'📚';
+  showScreen('results'); confetti();
+}
+
+function setck(on,txt){
+  const b=document.getElementById('ck');
+  b.textContent=txt;
+  b.className='ck '+(on?'on':'off');
+}
+
+function confetti(){
+  const w=document.getElementById('conf'); w.innerHTML='';
+  const cols=['#58CC02','#1CB0F6','#FFC800','#FF4B4B','#CE82FF','#FF9600'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div'); p.className='cp';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'3px'};width:${7+Math.random()*7}px;height:${7+Math.random()*7}px;animation:fall ${1+Math.random()*.8}s ease-in ${Math.random()*.4}s forwards`;
+    w.appendChild(p);
+  }
+  setTimeout(()=>w.innerHTML='',2200);
+}
+
+document.getElementById('xpd').textContent=S.xp;
+</script>
+</body>
+</html>

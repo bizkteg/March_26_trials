@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>µLearn — Microcontrollers</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gr:#00FF88;--grd:#00CC66;--grl:#00FF8820;
+  --cy:#00D4FF;--cyd:#0099BB;
+  --yw:#FFD700;--yw2:#FF9500;
+  --rd:#FF3B5C;--rdl:#FF3B5C20;
+  --bg:#0A0F0A;--bg2:#0F160F;--bg3:#141E14;
+  --card:#111811;--card2:#162016;
+  --text:#C8F0C8;--muted:#4A7A4A;--dim:#2A4A2A;
+  --border:#1E3A1E;--border2:#2A5A2A;
+  --radius:12px;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Nunito',sans-serif;
+}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+
+/* Circuit grid background */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,255,136,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,136,.03) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+
+.screen{display:none;width:100%;max-width:480px;min-height:100vh;flex-direction:column;position:relative;z-index:1}
+.screen.active{display:flex}
+
+/* ===== HOME ===== */
+#home{
+  align-items:center;justify-content:center;padding:36px 24px;gap:20px;text-align:center;
+  background:linear-gradient(180deg,#050A05 0%,#0A0F0A 100%);
+}
+.logo-chip{
+  width:88px;height:88px;background:var(--bg3);border:2px solid var(--gr);border-radius:16px;
+  display:flex;align-items:center;justify-content:center;font-size:42px;
+  position:relative;animation:chipglow 2s ease-in-out infinite;
+}
+@keyframes chipglow{0%,100%{box-shadow:0 0 12px var(--gr),0 0 24px #00FF8840}50%{box-shadow:0 0 20px var(--gr),0 0 40px #00FF8860}}
+.chip-pins{position:absolute;top:50%;transform:translateY(-50%)}
+.chip-pins.left{left:-10px;display:flex;flex-direction:column;gap:8px}
+.chip-pins.right{right:-10px;display:flex;flex-direction:column;gap:8px}
+.pin{width:10px;height:3px;background:var(--gr);border-radius:1px;opacity:.6}
+.logo-title{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;color:var(--gr);text-shadow:0 0 20px #00FF8860}
+.logo-title span{color:var(--cy)}
+.logo-sub{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.5px}
+.home-badge{
+  background:var(--grl);border:1px solid #00FF8840;border-radius:99px;
+  padding:7px 18px;font-size:12px;font-weight:700;color:var(--gr);font-family:var(--mono);
+}
+.home-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hpill{
+  background:var(--card);border:1px solid var(--border2);border-radius:10px;
+  padding:9px 12px;font-size:11px;font-weight:700;color:var(--text);
+  font-family:var(--mono);text-align:center;
+}
+.hpill span{display:block;font-size:18px;margin-bottom:4px}
+.start-btn{
+  width:100%;background:var(--gr);color:#050A05;border:none;border-radius:var(--radius);
+  padding:18px;font-size:16px;font-weight:900;cursor:pointer;letter-spacing:.5px;
+  box-shadow:0 6px 0 var(--grd),0 0 30px #00FF8840;
+  transition:transform .1s,box-shadow .1s;font-family:var(--mono);
+}
+.start-btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--grd)}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  background:var(--card);border-bottom:1px solid var(--border2);
+  padding:11px 18px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:10;
+}
+.tstat{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;font-family:var(--mono)}
+
+/* ===== MAP ===== */
+#map{background:var(--bg)}
+.map-body{flex:1;overflow-y:auto;padding:16px 14px 100px}
+.unit-card{background:var(--card);border:1px solid var(--border2);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.unit-head{padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.unit-icon{font-size:26px}
+.unit-info{flex:1}
+.unit-title{font-size:15px;font-weight:800;font-family:var(--mono);margin-bottom:2px}
+.unit-sub{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.unit-badge{font-size:10px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap;font-family:var(--mono)}
+.lessons-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:10px 14px 12px}
+.lb{border:none;border-radius:12px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-family:var(--mono);transition:transform .12s}
+.lb:active{transform:scale(.88)}
+.lb .li{font-size:22px}
+.lb .ln{font-size:9px;font-weight:700;text-align:center;line-height:1.2;color:inherit}
+.lb.done{background:#00FF8815;color:var(--gr);border:1px solid #00FF8830}
+.lb.active{background:#00FF8810;color:var(--gr);border:1px solid var(--gr);animation:activepulse 2s ease-in-out infinite}
+@keyframes activepulse{0%,100%{box-shadow:0 0 0 0 #00FF8840}50%{box-shadow:0 0 0 6px #00FF8820}}
+.lb.locked{background:var(--bg3);color:var(--dim);border:1px solid var(--border);cursor:not-allowed}
+.uprog{height:3px;background:var(--border);margin:0 14px 12px;border-radius:99px;overflow:hidden}
+.uprog-fill{height:100%;border-radius:99px;transition:width .6s}
+
+/* ===== LESSON ===== */
+#lesson{background:var(--bg2)}
+.lh{padding:12px 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border2);background:var(--card)}
+.xbtn{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);padding:2px;font-family:var(--mono)}
+.pbw{flex:1;height:10px;background:var(--border);border-radius:99px;overflow:hidden}
+.pb{height:100%;background:var(--gr);border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px #00FF8860}
+.hd{font-size:16px;letter-spacing:1px;font-family:var(--mono)}
+.lbody{flex:1;padding:20px 18px 110px;overflow-y:auto}
+.ex-pill{display:inline-flex;align-items:center;gap:5px;background:var(--grl);border:1px solid #00FF8830;border-radius:99px;padding:4px 12px;font-size:10px;font-weight:700;color:var(--gr);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px}
+.ex-prompt{font-size:18px;font-weight:800;line-height:1.4;margin-bottom:8px;color:var(--text);font-family:var(--sans)}
+.ex-hint{font-size:12px;color:var(--muted);margin-bottom:16px;background:var(--card);padding:10px 13px;border-radius:10px;border-left:3px solid var(--gr);line-height:1.6;font-family:var(--mono)}
+.big-word{
+  font-size:26px;font-weight:800;text-align:center;padding:18px 14px;
+  background:var(--card);border-radius:var(--radius);margin-bottom:16px;
+  border:1px solid var(--border2);color:var(--gr);font-family:var(--mono);
+  line-height:1.4;letter-spacing:.3px;
+  box-shadow:inset 0 0 30px #00FF8808;
+}
+.code-block{
+  background:var(--bg);border:1px solid var(--border2);border-radius:10px;
+  padding:14px 16px;font-family:var(--mono);font-size:12px;color:var(--cy);
+  margin-bottom:16px;line-height:1.8;overflow-x:auto;white-space:pre;
+}
+.code-block .kw{color:var(--gr)}
+.code-block .cm{color:var(--muted)}
+.code-block .nm{color:var(--yw)}
+.code-block .st{color:#FF9560}
+
+/* MCQ */
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:1px solid var(--border2);border-radius:12px;padding:13px 15px;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:11px;transition:all .15s;background:var(--card);font-family:var(--sans);text-align:left;width:100%;color:var(--text)}
+.opt:hover{border-color:var(--gr);background:var(--grl)}
+.opt.sel{border-color:var(--gr);background:var(--grl);box-shadow:0 0 12px #00FF8820}
+.opt.ok{border-color:var(--gr);background:#00FF8815;box-shadow:0 0 16px #00FF8830}
+.opt.bad{border-color:var(--rd);background:var(--rdl);box-shadow:none}
+.ol{width:28px;height:28px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;color:var(--muted);font-family:var(--mono)}
+.opt.sel .ol{background:var(--gr);color:#050A05}
+.opt.ok .ol{background:var(--gr);color:#050A05}
+.opt.bad .ol{background:var(--rd);color:#fff}
+
+/* MATCH */
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.mb{border:1px solid var(--border2);border-radius:10px;padding:11px 8px;font-size:12px;font-weight:700;cursor:pointer;background:var(--card);font-family:var(--mono);transition:all .15s;min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4;color:var(--text)}
+.mb:hover{border-color:var(--cy);background:#00D4FF10}
+.mb.sel{border-color:var(--cy);background:#00D4FF15;box-shadow:0 0 10px #00D4FF20}
+.mb.matched{border-color:var(--gr);background:#00FF8812;cursor:default;opacity:.8}
+.mb.bad{border-color:var(--rd);background:var(--rdl);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* FILL */
+.fb-sent{font-size:16px;font-weight:700;line-height:1.8;margin-bottom:18px;padding:14px;background:var(--card);border-radius:10px;border:1px solid var(--border2);color:var(--text);font-family:var(--mono)}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--gr);padding:0 4px;color:var(--gr);font-weight:800}
+.wb{display:flex;flex-wrap:wrap;gap:7px}
+.wc{background:var(--card);border:1px solid var(--border2);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;font-family:var(--mono);color:var(--text)}
+.wc:hover{border-color:var(--gr)}
+.wc.sel{background:var(--grl);border-color:var(--gr);color:var(--gr)}
+
+/* FEEDBACK */
+.fb-bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:100}
+.rp{padding:16px 18px 12px;display:none;border-radius:14px 14px 0 0;border-top:1px solid}
+.rp.ok{background:#00FF8812;border-color:var(--gr)}
+.rp.bad{background:var(--rdl);border-color:var(--rd)}
+.rt{font-size:16px;font-weight:900;margin-bottom:3px;font-family:var(--mono)}
+.rp.ok .rt{color:var(--gr)}
+.rp.bad .rt{color:var(--rd)}
+.ra{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5;font-family:var(--mono)}
+.rcb{width:100%;padding:15px;border-radius:10px;border:none;font-size:15px;font-weight:800;cursor:pointer;font-family:var(--mono)}
+.rp.ok .rcb{background:var(--gr);color:#050A05;box-shadow:0 4px 0 var(--grd)}
+.rp.bad .rcb{background:var(--rd);color:#fff;box-shadow:0 4px 0 #CC2040}
+.ckbtn{width:100%;padding:16px;border:none;border-top:1px solid var(--border2);font-size:16px;font-weight:800;cursor:pointer;font-family:var(--mono);letter-spacing:.5px}
+.ckbtn.off{background:var(--card);color:var(--dim);cursor:not-allowed}
+.ckbtn.on{background:var(--gr);color:#050A05;box-shadow:0 0 20px #00FF8840}
+
+/* RESULTS */
+#results{
+  background:var(--bg);align-items:center;justify-content:center;
+  padding:40px 24px;gap:20px;text-align:center;
+}
+.res-em{font-size:72px;animation:chipglow 1s ease-in-out 3;display:block}
+.res-title{font-size:26px;font-weight:900;font-family:var(--mono);color:var(--gr)}
+.res-sub{color:var(--muted);font-size:13px;font-family:var(--mono)}
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.rs{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:14px 8px}
+.rsn{font-size:24px;font-weight:900;font-family:var(--mono)}
+.rsl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:3px;font-family:var(--mono)}
+.rs.xp .rsn{color:var(--gr)}
+.rs.ac .rsn{color:var(--cy)}
+.rs.tm .rsn{color:var(--yw)}
+.res-btn{width:100%;background:var(--gr);border:none;border-radius:var(--radius);padding:17px;font-size:16px;font-weight:900;color:#050A05;cursor:pointer;box-shadow:0 6px 0 var(--grd),0 0 30px #00FF8840;font-family:var(--mono);letter-spacing:.5px}
+
+.cw{position:fixed;inset:0;pointer-events:none;z-index:999}
+.cp{position:absolute;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div id="home" class="screen active">
+  <div class="logo-chip">
+    <div class="chip-pins left"><div class="pin"></div><div class="pin"></div><div class="pin"></div></div>
+    🔌
+    <div class="chip-pins right"><div class="pin"></div><div class="pin"></div><div class="pin"></div></div>
+  </div>
+  <div>
+    <div class="logo-title">µ<span>Learn</span></div>
+    <div class="logo-sub">// microcontrollers & DIY electronics</div>
+  </div>
+  <div class="home-badge">⚡ 20% concepts → 80% competency</div>
+  <div class="home-pills">
+    <div class="hpill"><span>⚡</span>Voltage &amp;<br>Current</div>
+    <div class="hpill"><span>🔲</span>GPIO &amp;<br>Pins</div>
+    <div class="hpill"><span>📟</span>Arduino<br>C++ Core</div>
+    <div class="hpill"><span>🔁</span>PWM &amp;<br>Analog</div>
+    <div class="hpill"><span>📡</span>I2C &amp;<br>SPI</div>
+    <div class="hpill"><span>🛠️</span>Real DIY<br>Projects</div>
+  </div>
+  <button class="start-btn" onclick="showMap()">▶ BOOT UP — START LEARNING</button>
+</div>
+
+<!-- MAP -->
+<div id="map" class="screen">
+  <div class="topbar">
+    <div class="tstat"><span style="font-size:16px">🔥</span><span style="color:#FF9500;font-weight:800" id="stk">1</span></div>
+    <div class="tstat"><span style="font-size:16px">⚡</span><span style="color:var(--cy)" id="xpd">0</span> XP</div>
+    <div class="tstat"><span style="font-size:16px">❤️</span><span style="color:var(--rd)" id="htd">5</span></div>
+  </div>
+  <div class="map-body" id="mapBody"></div>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="screen">
+  <div class="lh">
+    <button class="xbtn" onclick="quitLesson()">✕</button>
+    <div class="pbw"><div class="pb" id="pb" style="width:0%"></div></div>
+    <div class="hd" id="hd">❤️❤️❤️❤️❤️</div>
+  </div>
+  <div class="lbody" id="lbody"></div>
+  <div class="fb-bar">
+    <div class="rp" id="rp"></div>
+    <button class="ckbtn off" id="ckbtn" onclick="checkAnswer()">▶ CHECK</button>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results" class="screen">
+  <span class="res-em" id="rem">🏆</span>
+  <div class="res-title">// BUILD COMPLETE!</div>
+  <div class="res-sub" id="rsub">All tests passed. Excellent work.</div>
+  <div class="res-grid">
+    <div class="rs xp"><div class="rsn" id="rxp">+0</div><div class="rsl">XP Gained</div></div>
+    <div class="rs ac"><div class="rsn" id="racc">0%</div><div class="rsl">Accuracy</div></div>
+    <div class="rs tm"><div class="rsn" id="rtime">0:00</div><div class="rsl">Time</div></div>
+  </div>
+  <button class="res-btn" onclick="showMap()">▶ CONTINUE</button>
+</div>
+
+<div class="cw" id="cw"></div>
+
+<script>
+// ============================================================
+// CURRICULUM: Microcontrollers & DIY — Pareto 20/80
+// ============================================================
+const UNITS = [
+  {
+    id:'u1', color:'#00FF88', icon:'⚡',
+    title:'Electricity Basics', sub:'Voltage · Current · Resistance',
+    badge:'Ohm\'s Law = everything',
+    lessons:[
+      { id:'l1a', title:'V, I, R', icon:'⚡', exercises:[
+        { type:'mcq', word:'Voltage (V)', prompt:'What does voltage represent?', options:['The flow of electrons (current)','The electrical "pressure" that pushes electrons','The resistance to current flow','The power consumed'], correct:1, hint:'Think of water: voltage = water pressure, current = water flow rate' },
+        { type:'match', prompt:'Match the electrical quantities', pairs:[{a:'Voltage (V)',b:'Electrical pressure — Volts'},{a:'Current (I)',b:'Flow of electrons — Amps'},{a:'Resistance (R)',b:'Opposition to flow — Ohms'},{a:'Power (P)',b:'Energy per second — Watts'}] },
+        { type:'mcq', word:"V = I × R", prompt:"Ohm's Law: if V=5V and R=1000Ω, what is the current?", options:['0.005 A (5mA)','5 A','500 A','0.5 A'], correct:0, hint:'I = V/R = 5 ÷ 1000 = 0.005A = 5mA — this is a typical LED current' },
+        { type:'fill', sentence:'An Arduino pin outputs 5V. With a 220Ω resistor, current = _____ mA.', answer:'~22', choices:['~22','~220','~5','~100'], hint:'I = V/R = 5 ÷ 220 = 0.0227A ≈ 22mA — safe for an LED' },
+        { type:'mcq', word:'P = V × I', prompt:'A 5V Arduino draws 500mA. What is the power?', options:['2.5 W','0.1 W','10 W','5 W'], correct:0, hint:'P = 5 × 0.5 = 2.5W — important for choosing power supplies' },
+      ]},
+      { id:'l1b', title:'Components', icon:'🔩', exercises:[
+        { type:'match', prompt:'Match component to function', pairs:[{a:'Resistor',b:'Limits current flow'},{a:'Capacitor',b:'Stores charge, smooths voltage'},{a:'LED',b:'Emits light when current flows'},{a:'Transistor',b:'Amplifies or switches signals'}] },
+        { type:'mcq', word:'Resistor colour bands', prompt:'Why do LEDs always need a resistor in series?', options:['To make them glow brighter','LEDs have near-zero resistance — without one they burn out','To change their colour','Resistors are optional with LEDs'], correct:1, hint:'LEDs drop ~2V and have tiny resistance. At 5V without resistor: I = 5/~0 = ∞ → dead LED' },
+        { type:'mcq', word:'Capacitor 100µF', prompt:'What does a decoupling capacitor do near a microcontroller?', options:['Stores energy for the CPU','Smooths out voltage spikes that corrupt the MCU','Controls PWM frequency','Converts AC to DC'], correct:1, hint:'MCUs draw sudden current bursts. A 100µF cap nearby absorbs these, preventing resets' },
+        { type:'fill', sentence:'A transistor used as a _____ can let a 3.3V MCU control a 12V motor.', answer:'switch', choices:['switch','amplifier','resistor','capacitor'], hint:'GPIO pins can\'t source/sink enough current for motors — a transistor does the heavy lifting' },
+        { type:'match', prompt:'Match voltage levels to systems', pairs:[{a:'1.8V / 3.3V',b:'Modern MCUs (ESP32, STM32)'},{a:'5V',b:'Classic Arduino, TTL logic'},{a:'12V',b:'Motors, relays, car systems'},{a:'3.7V',b:'Single Li-Po/Li-ion cell'}] },
+      ]},
+    ]
+  },
+  {
+    id:'u2', color:'#00D4FF', icon:'🔲',
+    title:'GPIO & Digital I/O', sub:'Pins · HIGH/LOW · Pull resistors',
+    badge:'Core of all MCU projects',
+    lessons:[
+      { id:'l2a', title:'Pins 101', icon:'📌', exercises:[
+        { type:'mcq', word:'pinMode(13, OUTPUT)', prompt:'What does this Arduino line do?', options:['Reads voltage on pin 13','Sets pin 13 to output mode so you can write HIGH/LOW','Activates PWM on pin 13','Attaches an interrupt to pin 13'], correct:1, hint:'Before using any pin you must declare it INPUT or OUTPUT in setup()' },
+        { type:'match', prompt:'Match pin modes to use cases', pairs:[{a:'OUTPUT',b:'Control LEDs, relays, motors'},{a:'INPUT',b:'Read buttons, raw sensors'},{a:'INPUT_PULLUP',b:'Read buttons without external resistor'},{a:'INPUT_PULLDOWN',b:'Default LOW, goes HIGH on signal'}] },
+        { type:'mcq', word:'digitalWrite(LED, HIGH)', prompt:'What voltage does HIGH write to an Arduino Uno pin?', options:['3.3V','1.8V','5V','12V'], correct:2, hint:'Arduino Uno is 5V logic. ESP32/STM32 are 3.3V — mixing them can damage pins!' },
+        { type:'fill', sentence:'To read a button without a physical resistor, use pinMode(pin, _____).',answer:'INPUT_PULLUP',choices:['OUTPUT','INPUT','INPUT_PULLUP','INPUT_PULLDOWN'],hint:'Built-in pull-up ties the pin to VCC. Button press pulls it LOW — inverted logic!' },
+        { type:'mcq', word:'Floating pin', prompt:'A pin reads random 0s and 1s with nothing connected. Why?', options:['The MCU is broken','The pin is floating — it needs a pull-up or pull-down resistor','The code has a bug','Power supply noise'], correct:1, hint:'Unconnected pins pick up electromagnetic interference. Always pull up or down!' },
+      ]},
+      { id:'l2b', title:'Interrupts & Timing', icon:'⏱️', exercises:[
+        { type:'mcq', word:'attachInterrupt()', prompt:'Why use an interrupt instead of polling in loop()?', options:['Interrupts are easier to code','Interrupts respond instantly; polling can miss fast events','Interrupts use less memory','Polling doesn\'t work on all MCUs'], correct:1, hint:'A button press lasts ~50ms. If loop() takes 100ms, you miss it. ISR fires in microseconds' },
+        { type:'match', prompt:'Match timing functions', pairs:[{a:'delay(1000)',b:'Block everything for 1 second'},{a:'millis()',b:'Non-blocking ms counter since boot'},{a:'micros()',b:'Microsecond counter for precision'},{a:'delayMicroseconds(10)',b:'Precise short blocking delay'}] },
+        { type:'mcq', word:'millis() pattern', prompt:'Why is delay() bad in most real projects?', options:['It wastes battery','It blocks the MCU — it can\'t read sensors or respond during the delay','It\'s slower than millis()','It causes memory leaks'], correct:1, hint:'Use millis() for timing. The pattern: if(millis() - lastTime >= interval){ doThing; lastTime = millis(); }' },
+        { type:'fill', sentence:'To debounce a button, add a _____ ms delay or use millis() to ignore rapid changes.', answer:'20', choices:['20','1000','1','500'], hint:'Mechanical buttons bounce for ~5-20ms. Debouncing ignores state changes within that window' },
+      ]},
+    ]
+  },
+  {
+    id:'u3', color:'#FFD700', icon:'📟',
+    title:'Arduino C++ Core', sub:'setup() · loop() · Variables · Functions',
+    badge:'Write real firmware',
+    lessons:[
+      { id:'l3a', title:'Program Structure', icon:'🏗️', exercises:[
+        { type:'mcq', word:'setup() vs loop()', prompt:'What is the key difference between setup() and loop()?', options:['setup() is faster','setup() runs once at boot; loop() runs forever','loop() only runs 1000 times','setup() handles interrupts'], correct:1, hint:'setup() = initialization (pinModes, Serial.begin, etc.). loop() = your main program logic' },
+        { type:'match', prompt:'Match data types to use cases', pairs:[{a:'int',b:'Whole numbers, pin numbers (-32768 to 32767)'},{a:'float',b:'Decimal numbers, sensor readings'},{a:'bool',b:'True/False states, flags'},{a:'String',b:'Text — avoid in embedded, prefer char[]'}] },
+        { type:'mcq', word:'Serial.begin(9600)', prompt:'What does Serial.begin(9600) do?', options:['Sets the clock speed to 9600Hz','Opens USB serial comm at 9600 baud — for debugging','Reads 9600 bytes from EEPROM','Starts PWM at 9600Hz'], correct:1, hint:'Baud rate = bits per second. 9600 is classic; 115200 is faster and common for ESP32' },
+        { type:'fill', sentence:'const int LED_PIN = 13; — the keyword const prevents the value being _____ later.', answer:'changed', choices:['changed','read','declared','deleted'], hint:'const = constant. Use it for pin numbers and config values — good practice!' },
+        { type:'mcq', word:'void blink(int pin, int ms)', prompt:'What is the benefit of putting code in a function?', options:['Functions run faster than inline code','Reusable, readable code — call blink(13, 500) anywhere','Functions use less RAM','Required by the compiler'], correct:1, hint:'DRY principle: Don\'t Repeat Yourself. Functions let you reuse logic without copy-pasting' },
+      ]},
+      { id:'l3b', title:'Analog & PWM', icon:'🔁', exercises:[
+        { type:'mcq', word:'analogRead(A0)', prompt:'analogRead() on an Arduino Uno returns a value of 0–1023. Why 1023?', options:['It\'s the max voltage','10-bit ADC: 2^10 = 1024 steps (0 to 1023)','It\'s capped for safety','Random hardware limit'], correct:1, hint:'ADC resolution: 10-bit = 1024 values. 12-bit (ESP32) = 4096 values. More bits = more precision' },
+        { type:'match', prompt:'Match ADC concepts', pairs:[{a:'analogRead(A0)',b:'Read 0–1023 from analog pin'},{a:'analogReference()',b:'Set the reference voltage for ADC'},{a:'map(val,0,1023,0,100)',b:'Scale a value to a new range'},{a:'float volts = val * (5.0/1023)',b:'Convert ADC reading to voltage'}] },
+        { type:'mcq', word:'analogWrite(pin, 128)', prompt:'What does analogWrite(pin, 128) actually output?', options:['2.5V DC analog voltage','PWM square wave with 50% duty cycle','128 separate pulses','Sine wave at 128Hz'], correct:1, hint:'Arduino has no true DAC. analogWrite creates PWM — rapid switching. 128/255 ≈ 50% duty cycle ≈ 2.5V average' },
+        { type:'fill', sentence:'PWM duty cycle of 255 on a 5V Arduino pin = _____ V average.', answer:'5', choices:['5','2.5','0','3.3'], hint:'255/255 = 100% duty cycle = always HIGH = full 5V average' },
+        { type:'mcq', word:'~PWM pins on Uno', prompt:'On Arduino Uno, which pins support analogWrite (PWM)?', options:['All 14 digital pins','Only analog pins A0-A5','Pins 3, 5, 6, 9, 10, 11 (marked ~)','Only pin 13'], correct:2, hint:'Look for the ~ symbol on the board. Not all pins have PWM hardware — using wrong pins won\'t work' },
+      ]},
+    ]
+  },
+  {
+    id:'u4', color:'#FF9500', icon:'📡',
+    title:'Protocols & Comms', sub:'UART · I2C · SPI · Logic levels',
+    badge:'Talk to any sensor',
+    lessons:[
+      { id:'l4a', title:'UART & I2C', icon:'📶', exercises:[
+        { type:'match', prompt:'Match protocols to properties', pairs:[{a:'UART (Serial)',b:'2 wires, TX/RX, point-to-point'},{a:'I2C',b:'2 wires, many devices, addresses'},{a:'SPI',b:'4 wires, fastest, one device per CS'},{a:'1-Wire',b:'1 wire, temperature sensors (DS18B20)'}] },
+        { type:'mcq', word:'I2C address 0x3C', prompt:'Why does I2C use addresses like 0x3C?', options:['For encryption','Multiple devices share the same 2 wires; addresses identify each one','Addresses set the baud rate','It\'s the pin number'], correct:1, hint:'I2C is a bus — SDA and SCL wires are shared. 7-bit addresses allow up to 127 devices on one bus' },
+        { type:'mcq', word:'Wire.begin()\nWire.beginTransmission(0x3C)', prompt:'This code is starting which communication protocol?', options:['SPI','UART','I2C using the Wire library','1-Wire'], correct:2, hint:'Wire.h is Arduino\'s I2C library. Use Wire.write() to send bytes, Wire.read() to receive' },
+        { type:'fill', sentence:'An OLED display uses I2C. You need _____ wires plus power and ground.', answer:'2', choices:['2','4','8','1'], hint:'I2C = SDA (data) + SCL (clock) = 2 signal wires. That\'s why it\'s great for adding many peripherals' },
+        { type:'mcq', word:'3.3V vs 5V logic', prompt:'You connect an ESP32 (3.3V) directly to an Arduino Uno (5V) TX pin. What happens?', options:['Works perfectly','The ESP32 GPIO could be damaged — 5V exceeds 3.3V max input','Nothing happens','The Uno resets'], correct:1, hint:'Always check logic levels! Use a level shifter or voltage divider (2x resistors) between 5V and 3.3V devices' },
+      ]},
+      { id:'l4b', title:'SPI & Libraries', icon:'📚', exercises:[
+        { type:'match', prompt:'Match SPI pins to functions', pairs:[{a:'MOSI',b:'Master Out Slave In — sending data'},{a:'MISO',b:'Master In Slave Out — receiving data'},{a:'SCK',b:'Clock — synchronizes data transfer'},{a:'CS/SS',b:'Chip Select — picks which device'}] },
+        { type:'mcq', word:'#include <Servo.h>', prompt:'What does including a library do?', options:['Adds the library code to your sketch — gives you new functions','Downloads the library from the internet','Increases clock speed','Links to external hardware'], correct:0, hint:'Libraries are pre-written code. Servo.h gives you Servo class with attach() and write() methods' },
+        { type:'mcq', word:'Serial.println(sensorVal)', prompt:'You\'re getting unexpected sensor readings. First debugging step?', options:['Replace the sensor','Rewrite the code','Serial.println() to see actual values in Serial Monitor','Change the power supply'], correct:2, hint:'Serial Monitor is your best friend. Print everything — variable values, states, errors. Always debug with data' },
+        { type:'fill', sentence:'To use an SD card with Arduino, you need the _____ library and SPI communication.', answer:'SD', choices:['SD','Wire','Servo','EEPROM'], hint:'SD.h handles FAT filesystem. SD card modules use SPI (MOSI, MISO, SCK, CS)' },
+      ]},
+    ]
+  },
+  {
+    id:'u5', color:'#FF3B5C', icon:'🔋',
+    title:'Power & Hardware', sub:'Regulators · Decoupling · Choosing MCUs',
+    badge:'Make it reliable',
+    lessons:[
+      { id:'l5a', title:'Power Systems', icon:'🔋', exercises:[
+        { type:'match', prompt:'Match power components to functions', pairs:[{a:'7805 regulator',b:'Drops any voltage to steady 5V (wastes heat)'},{a:'LM317',b:'Adjustable linear voltage regulator'},{a:'Buck converter',b:'Efficient step-down switching regulator'},{a:'LDO regulator',b:'Low dropout — works with small V difference'}] },
+        { type:'mcq', word:'5V from 9V battery via 7805', prompt:'A 7805 converts 9V to 5V at 500mA. How much power is wasted as heat?', options:['0W','2W','4.5W','1W'], correct:1, hint:'Wasted power = (9-5) × 0.5 = 2W as heat! A buck converter would waste <10%. Use bucks for battery projects' },
+        { type:'mcq', word:'100nF + 10µF capacitors', prompt:'Why place a 100nF capacitor next to every IC\'s power pin?', options:['It stores backup power','Filters high-frequency noise that causes random resets and glitches','Increases operating speed','Required by I2C protocol'], correct:1, hint:'Decoupling caps are the #1 trick for reliable hardware. 100nF handles HF noise, 10µF handles lower freq' },
+        { type:'fill', sentence:'For a battery-powered project, choose a _____ converter over a linear regulator for longer battery life.', answer:'buck', choices:['buck','linear','7805','boost'], hint:'Buck (switching) converters are 85-95% efficient vs 30-60% for linear regulators' },
+        { type:'mcq', word:'Current limiting', prompt:'You want to drive a 500mA motor from an Arduino pin. What do you need?', options:['Just connect it directly','A transistor or MOSFET driver — Arduino pins source max 40mA','A bigger resistor','PWM only'], correct:1, hint:'GPIO pins max: Arduino=40mA, ESP32=12mA. Use N-channel MOSFET (IRL540) or L298N driver for motors' },
+      ]},
+      { id:'l5b', title:'Choosing Your MCU', icon:'🧠', exercises:[
+        { type:'match', prompt:'Match MCU to best use case', pairs:[{a:'Arduino Uno (ATmega328)',b:'Learning, 5V, simple projects'},{a:'ESP32',b:'WiFi/BT, dual-core, 3.3V, IoT'},{a:'Raspberry Pi Pico (RP2040)',b:'Dual-core, USB native, cheap'},{a:'STM32',b:'Professional, fast, 3.3V, large projects'}] },
+        { type:'mcq', word:'ESP32 vs Arduino Uno', prompt:'Your project needs WiFi. Which microcontroller do you choose?', options:['Arduino Uno + WiFi shield','ESP32 — built-in WiFi/Bluetooth, faster, same price','Raspberry Pi — it has ethernet','Arduino Mega — more pins'], correct:1, hint:'ESP32: dual-core 240MHz, WiFi, BT, 34 GPIO, ADC, DAC, touch pins. For IoT it\'s the obvious choice' },
+        { type:'mcq', word:'Flash vs RAM', prompt:'Your Arduino sketch says "low memory warning." What does this mean?', options:['The flash is full — code too large','The RAM (SRAM) is almost full — variables + stack overflow risk','The EEPROM is corrupted','The bootloader needs updating'], correct:1, hint:'Arduino Uno: 32KB Flash (code), 2KB SRAM (variables). SRAM is critical — stack overflows = random crashes' },
+        { type:'fill', sentence:'A _____ is a complete development board with an MCU, USB, power regulation, and pin headers.', answer:'dev board', choices:['dev board','breadboard','shield','PCB'], hint:'Arduino, NodeMCU, Wemos D1 Mini are all dev boards — MCU + support circuitry ready to use' },
+        { type:'match', prompt:'Match memory types', pairs:[{a:'Flash (Program)',b:'Stores your code — non-volatile'},{a:'SRAM',b:'Variables at runtime — volatile, fast'},{a:'EEPROM',b:'Stores settings that survive reboot'},{a:'PSRAM (ESP32)',b:'Extra RAM for large buffers/images'}] },
+      ]},
+    ]
+  },
+  {
+    id:'u6', color:'#CC44FF', icon:'🛠️',
+    title:'DIY Projects', sub:'LED → Sensor → Motor → IoT',
+    badge:'Build real things',
+    lessons:[
+      { id:'l6a', title:'LED & Button', icon:'💡', exercises:[
+        { type:'mcq', word:'Project: LED blink', prompt:'Correct resistor for a 5V Arduino, red LED (2V drop, 20mA target)?', options:['100Ω','150Ω','220Ω — (5-2)/0.02 = 150Ω, so 220Ω is safe next value','10Ω'], correct:2, hint:'R = (Vsupply - Vled) / Iled = (5-2)/0.02 = 150Ω. Always round UP to next standard value = 220Ω' },
+        { type:'match', prompt:'LED project: component connections', pairs:[{a:'LED anode (+)',b:'Through resistor to GPIO pin'},{a:'LED cathode (-)',b:'Directly to GND'},{a:'Resistor value',b:'(Vsupply - Vf) / If'},{a:'Button one side',b:'GPIO with INPUT_PULLUP, other to GND'}] },
+        { type:'mcq', word:'Blink without delay', prompt:'You want LED to blink AND read a button simultaneously. Best approach?', options:['Use two delay(500) calls','Use millis() for non-blocking timing','Use two Arduinos','Use interrupts only'], correct:1, hint:'millis() pattern lets you do multiple things at once. delay() blocks — nothing else can happen during it' },
+        { type:'fill', sentence:'For a button with INPUT_PULLUP: unpressed = _____, pressed = LOW.', answer:'HIGH', choices:['HIGH','LOW','3.3V','floating'], hint:'Pull-up ties pin to VCC (HIGH). Button connects pin to GND — pressing makes it LOW. Inverted logic!' },
+      ]},
+      { id:'l6b', title:'Sensors', icon:'📊', exercises:[
+        { type:'match', prompt:'Match sensors to reading method', pairs:[{a:'DHT22 (temp/humidity)',b:'Single-wire protocol, DHT library'},{a:'HC-SR04 (ultrasonic)',b:'Trigger pulse, measure echo time'},{a:'MPU-6050 (gyro/accel)',b:'I2C, address 0x68'},{a:'DS18B20 (temperature)',b:'1-Wire, OneWire + DallasTemp libraries'}] },
+        { type:'mcq', word:'HC-SR04 distance formula', prompt:'Sound travels 343m/s. HC-SR04 echo takes 1000µs. Distance?', options:['34.3cm','17.15cm — sound travels to object AND back','343mm','1000mm'], correct:1, hint:'Distance = (echo_time × speed_of_sound) / 2. Divide by 2 because sound goes there AND back!' },
+        { type:'mcq', word:'Sensor calibration', prompt:'Your temperature sensor reads 3°C too high every time. Best fix?', options:['Buy a new sensor','Add -3 offset in code: temp = rawTemp - 3','Increase the voltage','Use a different library'], correct:1, hint:'Systematic offset = calibration issue. Software correction is fine: measuredValue + offset = calibrated value' },
+        { type:'fill', sentence:'To read an I2C sensor, first call Wire.begin(), then use its _____ to communicate.', answer:'address', choices:['address','baudrate','frequency','channel'], hint:'Every I2C device has a 7-bit address (like 0x68 for MPU-6050). Find it in the datasheet or use I2C scanner' },
+        { type:'mcq', word:'Analog sensor noise', prompt:'Your analogRead() sensor fluctuates. Best software fix?', options:['Increase resistor value','Average multiple readings: take 10 samples, divide by 10','Use a different pin','Reduce clock speed'], correct:1, hint:'Averaging reduces noise. Read 10–20 samples in a loop and divide. Hardware fix: add 100nF cap across sensor pins' },
+      ]},
+      { id:'l6c', title:'Motors & Actuators', icon:'⚙️', exercises:[
+        { type:'match', prompt:'Match motor types to controllers', pairs:[{a:'DC motor',b:'L298N H-bridge or MOSFET'},{a:'Servo motor',b:'Servo.h library, PWM signal'},{a:'Stepper motor',b:'ULN2003 or A4988 driver'},{a:'Brushless (BLDC)',b:'ESC (Electronic Speed Controller)'}] },
+        { type:'mcq', word:'Servo.write(90)', prompt:'A servo.write(90) positions the servo to:', options:['Spin at 90 RPM','90% power','90 degrees — centre position','Rotate 90 times'], correct:2, hint:'Servo.write(0) = full left, write(90) = centre, write(180) = full right. Servos move to a position, not continuously' },
+        { type:'mcq', word:'L298N H-bridge', prompt:'Why can\'t you drive a DC motor directly from a GPIO pin?', options:['GPIO is AC only','GPIO pins can\'t reverse polarity and can\'t source enough current','Motors need I2C','GPIO frequency is wrong'], correct:1, hint:'H-bridge lets you control direction (polarity) AND uses external power. GPIO max=40mA; motors need amps' },
+        { type:'fill', sentence:'To control motor speed with an L298N, send a _____ signal to the enable pin.', answer:'PWM', choices:['PWM','I2C','HIGH','UART'], hint:'analogWrite(enablePin, 128) = 50% speed. PWM duty cycle controls average voltage = speed' },
+      ]},
+      { id:'l6d', title:'IoT & WiFi', icon:'🌐', exercises:[
+        { type:'match', prompt:'Match ESP32 IoT concepts', pairs:[{a:'WiFi.begin(ssid, pass)',b:'Connect to WiFi network'},{a:'HTTPClient',b:'Make HTTP GET/POST requests'},{a:'MQTT',b:'Lightweight pub/sub protocol for IoT'},{a:'OTA update',b:'Upload new firmware over WiFi'}] },
+        { type:'mcq', word:'MQTT vs HTTP', prompt:'For a sensor sending data every second to a server, which is better?', options:['HTTP — more reliable','MQTT — lightweight, low overhead, designed for IoT','WebSocket — fastest','Bluetooth — no internet needed'], correct:1, hint:'HTTP has headers + TCP overhead per request. MQTT keeps connection open, tiny packets. Perfect for high-frequency IoT data' },
+        { type:'mcq', word:'Deep sleep: esp_deep_sleep_start()', prompt:'Your ESP32 project runs on a battery. How do you extend battery life?', options:['Use a bigger battery','Reduce clock speed only','Use deep sleep between readings — draws only 10µA vs 240mA awake','Turn off WiFi only'], correct:2, hint:'ESP32 deep sleep: 10µA. Active with WiFi: 240mA. That\'s 24,000x difference! Sleep between sensor reads = weeks of battery life' },
+        { type:'fill', sentence:'To send sensor data to the cloud, use an ESP32 with WiFi and a _____ like ThingSpeak or MQTT broker.', answer:'platform', choices:['platform','shield','bootloader','oscilloscope'], hint:'ThingSpeak, Adafruit IO, Home Assistant, AWS IoT — cloud platforms receive, store, and visualize your sensor data' },
+        { type:'mcq', word:'First DIY project checklist', prompt:'Before powering up a new circuit for the first time, you should:', options:['Just plug it in and see','Check polarity, double-check wiring, current-limit with bench PSU, verify no shorts','Run the code first','Connect to your laptop directly'], correct:1, hint:'Smoke test checklist: verify VCC/GND polarity, check for shorts with multimeter, use current-limited PSU, have fire extinguisher nearby (kidding... mostly)' },
+      ]},
+    ]
+  },
+];
+
+// ============================================================
+// STATE & ENGINE
+// ============================================================
+let S={xp:0,hearts:5,streak:1,lh:5,correct:0,startTime:0,cu:0,cl:0,ce:0,totalEx:0,sel:null,mSel:null,matched:[],answered:false,mPairs:[],enO:[],amO:[],prog:{}};
+try{S.prog=JSON.parse(localStorage.getItem('ucprog')||'{}');}catch(e){}
+
+function saveP(uid,lid){if(!S.prog[uid])S.prog[uid]=[];if(!S.prog[uid].includes(lid))S.prog[uid].push(lid);try{localStorage.setItem('ucprog',JSON.stringify(S.prog));}catch(e){}}
+
+function showMap(){document.getElementById('xpd').textContent=S.xp;document.getElementById('htd').textContent=S.hearts;buildMap();showScreen('map');}
+
+function buildMap(){
+  const body=document.getElementById('mapBody');body.innerHTML='';
+  UNITS.forEach((unit,ui)=>{
+    const done=S.prog[unit.id]||[];
+    const pct=Math.round(done.length/unit.lessons.length*100);
+    const prevOk=ui===0||(S.prog[UNITS[ui-1].id]||[]).length>=Math.ceil(UNITS[ui-1].lessons.length/2);
+    const card=document.createElement('div');card.className='unit-card';
+    card.innerHTML=`
+      <div class="unit-head" style="border-bottom:1px solid ${unit.color}25">
+        <div class="unit-icon">${unit.icon}</div>
+        <div class="unit-info">
+          <div class="unit-title" style="color:${unit.color}">${unit.title}</div>
+          <div class="unit-sub">${unit.sub}</div>
+        </div>
+        <div class="unit-badge" style="background:${unit.color}15;color:${unit.color};border:1px solid ${unit.color}30">${unit.badge}</div>
+      </div>
+      <div class="lessons-row" id="lr_${unit.id}"></div>
+      <div class="uprog"><div class="uprog-fill" style="width:${pct}%;background:${unit.color}"></div></div>`;
+    body.appendChild(card);
+    const row=card.querySelector('#lr_'+unit.id);
+    unit.lessons.forEach((les,li)=>{
+      const isDone=done.includes(les.id);
+      const prevD=li===0||done.includes(unit.lessons[li-1].id);
+      const isCur=!isDone&&prevD&&prevOk;
+      const btn=document.createElement('button');
+      btn.className='lb '+(isDone?'done':isCur?'active':'locked');
+      btn.innerHTML=`<div class="li">${isDone?'✅':isCur?les.icon:'🔒'}</div><div class="ln">${les.title}</div>`;
+      if(isDone||isCur) btn.onclick=()=>startLesson(ui,li);
+      row.appendChild(btn);
+    });
+  });
+}
+
+function startLesson(ui,li){S.cu=ui;S.cl=li;S.ce=0;S.lh=5;S.correct=0;S.startTime=Date.now();S.totalEx=UNITS[ui].lessons[li].exercises.length;showScreen('lesson');renderEx();}
+function quitLesson(){if(confirm('Abort lesson?'))showMap();}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function getEx(){return UNITS[S.cu].lessons[S.cl].exercises[S.ce];}
+
+function renderEx(){
+  const ex=getEx();S.sel=null;S.mSel=null;S.matched=[];S.answered=false;
+  document.getElementById('pb').style.width=(S.ce/S.totalEx*100)+'%';
+  let h='';for(let i=0;i<5;i++)h+=i<S.lh?'❤️':'🖤';document.getElementById('hd').textContent=h;
+  document.getElementById('rp').style.display='none';document.getElementById('rp').className='rp';
+  setck(false,'▶ CHECK');
+  if(ex.type==='mcq')doMCQ(ex);else if(ex.type==='match')doMatch(ex);else if(ex.type==='fill')doFill(ex);
+}
+
+function doMCQ(ex){
+  const isCode=/[{}();]|#include|void|int |float |const |digitalWrite|analog/.test(ex.word||'');
+  document.getElementById('lbody').innerHTML=`
+    <div class="ex-pill">// CONCEPT CHECK</div>
+    <div class="${isCode?'code-block':'big-word'}">${ex.word||''}</div>
+    <div class="ex-prompt">${ex.prompt}</div>
+    ${ex.hint?`<div class="ex-hint">// HINT: ${ex.hint}</div>`:''}
+    <div class="opts">${ex.options.map((o,i)=>`
+      <button class="opt" id="o${i}" onclick="pickMCQ(${i})">
+        <span class="ol">${'ABCD'[i]}</span><span>${o}</span>
+      </button>`).join('')}</div>`;
+}
+
+function pickMCQ(i){if(S.answered)return;S.sel=i;document.querySelectorAll('.opt').forEach((o,j)=>o.classList.toggle('sel',j===i));setck(true,'▶ CHECK');}
+
+function doMatch(ex){
+  S.mPairs=ex.pairs;S.enO=shuf([...ex.pairs]);S.amO=shuf([...ex.pairs]);
+  document.getElementById('lbody').innerHTML=`
+    <div class="ex-pill">// MATCH PAIRS</div>
+    <div class="ex-prompt">${ex.prompt}</div>
+    <div class="ex-hint" style="margin-bottom:14px">// Tap one from each column to match</div>
+    <div class="mg">
+      ${S.enO.map((p,i)=>`<button class="mb" id="e${i}" onclick="pickM('e',${i},'${esc(p.a)}')">${p.a}</button>`).join('')}
+      ${S.amO.map((p,i)=>`<button class="mb" id="a${i}" onclick="pickM('a',${i},'${esc(p.b)}')">${p.b}</button>`).join('')}
+    </div>`;
+}
+
+function esc(s){return(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+function shuf(a){return a.sort(()=>Math.random()-.5);}
+
+function pickM(side,idx,val){
+  if(S.answered)return;
+  const bid=side+idx,btn=document.getElementById(bid);
+  if(btn.classList.contains('matched'))return;
+  if(S.mSel&&S.mSel.side===side){document.getElementById(S.mSel.side+S.mSel.idx).classList.remove('sel');S.mSel=null;}
+  if(!S.mSel){S.mSel={side,idx,val};btn.classList.add('sel');return;}
+  btn.classList.add('sel');const prev=S.mSel;
+  const aV=side==='e'?val:prev.val,bV=side==='a'?val:prev.val;
+  const pair=S.mPairs.find(p=>p.a===aV);const ok=pair&&pair.b===bV;
+  if(ok){
+    [bid,prev.side+prev.idx].forEach(id=>{const b=document.getElementById(id);b.classList.remove('sel');b.classList.add('matched');});
+    S.matched.push(aV);S.mSel=null;
+    if(S.matched.length===S.mPairs.length){S.correct++;setTimeout(()=>showResult(true,''),300);}
+  } else {
+    [bid,prev.side+prev.idx].forEach(id=>{const b=document.getElementById(id);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad','sel'),500);});
+    S.mSel=null;loseHeart();
+  }
+}
+
+function doFill(ex){
+  document.getElementById('lbody').innerHTML=`
+    <div class="ex-pill">// FILL THE BLANK</div>
+    <div class="ex-prompt">Complete the statement:</div>
+    ${ex.hint?`<div class="ex-hint">// HINT: ${ex.hint}</div>`:''}
+    <div class="fb-sent">${ex.sentence.replace('_____','<span class="blank" id="bw">_____</span>')}</div>
+    <div class="wb">${shuf([...ex.choices]).map(c=>`<button class="wc" id="wc_${CSS.escape(c)}" onclick="pickFill('${esc(c)}')">${c}</button>`).join('')}</div>`;
+}
+
+function pickFill(val){
+  if(S.answered)return;
+  document.querySelectorAll('.wc').forEach(b=>b.classList.remove('sel'));S.sel=val;
+  const b=document.getElementById('wc_'+CSS.escape(val));if(b)b.classList.add('sel');
+  const bw=document.getElementById('bw');if(bw)bw.textContent=val;
+  setck(true,'▶ CHECK');
+}
+
+function checkAnswer(){
+  if(S.answered)return;const ex=getEx();if(ex.type==='match')return;if(S.sel===null)return;
+  S.answered=true;let ok=false;
+  if(ex.type==='mcq'){
+    ok=S.sel===ex.correct;
+    document.querySelectorAll('.opt').forEach((o,i)=>{o.onclick=null;if(i===ex.correct)o.classList.add('ok');else if(i===S.sel&&!ok)o.classList.add('bad');o.classList.remove('sel');});
+    showResult(ok,ex.options[ex.correct]);
+  } else if(ex.type==='fill'){ok=S.sel===ex.answer;showResult(ok,ex.answer);}
+}
+
+function loseHeart(){S.lh=Math.max(0,S.lh-1);let h='';for(let i=0;i<5;i++)h+=i<S.lh?'❤️':'🖤';document.getElementById('hd').textContent=h;}
+
+function showResult(ok,ans){
+  if(!ok)loseHeart();else{S.correct++;S.xp+=10;confetti();}
+  document.getElementById('xpd').textContent=S.xp;
+  const rp=document.getElementById('rp');rp.className='rp '+(ok?'ok':'bad');rp.style.display='block';
+  rp.innerHTML=`<div class="rt">${ok?'// ✓ CORRECT':'// ✗ WRONG'}</div>
+    <div class="ra">${!ok&&ans?`// Expected: ${ans}`:'// All checks passed.'}</div>
+    <button class="rcb" onclick="nextEx()">${ok?'+10 XP → Continue':'Noted → Continue'}</button>`;
+  document.getElementById('ckbtn').style.display='none';
+}
+
+function nextEx(){
+  document.getElementById('ckbtn').style.display='block';S.ce++;
+  if(S.ce>=S.totalEx)endLesson();else renderEx();
+}
+
+function endLesson(){
+  const unit=UNITS[S.cu],les=unit.lessons[S.cl];saveP(unit.id,les.id);S.hearts=Math.min(5,S.hearts+1);
+  const el=Math.round((Date.now()-S.startTime)/1000);const acc=Math.round(S.correct/S.totalEx*100);
+  document.getElementById('rxp').textContent='+'+S.correct*10;
+  document.getElementById('racc').textContent=acc+'%';
+  document.getElementById('rtime').textContent=Math.floor(el/60)+':'+String(el%60).padStart(2,'0');
+  document.getElementById('rsub').textContent=acc>=80?'All tests passed. Ship it!':acc>=50?'Getting there. Review and retry.':'Back to the datasheet.';
+  document.getElementById('rem').textContent=acc===100?'🏆':acc>=60?'⭐':'📟';
+  showScreen('results');confetti();
+}
+
+function setck(on,txt){const b=document.getElementById('ckbtn');b.textContent=txt;b.className='ckbtn '+(on?'on':'off');}
+
+function confetti(){
+  const w=document.getElementById('cw');w.innerHTML='';
+  const cols=['#00FF88','#00D4FF','#FFD700','#FF3B5C','#CC44FF','#FF9500'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');p.className='cp';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${cols[i%cols.length]};border-radius:${Math.random()>.5?'50%':'2px'};width:${6+Math.random()*7}px;height:${6+Math.random()*7}px;animation:fall ${1+Math.random()*.8}s ease-in ${Math.random()*.4}s forwards`;
+    w.appendChild(p);
+  }
+  setTimeout(()=>w.innerHTML='',2200);
+}
+document.getElementById('xpd').textContent=S.xp;
+</script>
+</body>
+</html>
